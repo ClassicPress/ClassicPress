@@ -51,6 +51,12 @@ if ( ! empty( $_GET['action'] ) ) {
 			wp_die( __( 'Incorrect revision ID.' ) );
 		}
 
+		foreach ( $revision_ids as $revision_id ) {
+			if ( ! current_user_can( 'delete_post', $revision_id ) ) {
+				wp_die( __( 'Sorry, you are not allowed to delete this revision.' ) );
+			}
+		}
+
 		// Process bulk deletions
 		check_admin_referer( 'bulk-revisions-list' ); // check nonce
 		$list_table->process_bulk_action();
