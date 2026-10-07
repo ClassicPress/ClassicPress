@@ -42,6 +42,10 @@ if ( ! empty( $_GET['action'] ) ) {
 			wp_die( __( 'No revision ID.' ) );
 		}
 
+		if ( ! current_user_can( 'delete_post', $revision_id ) ) {
+			wp_die( __( 'Sorry, you are not allowed to delete this revision.' ) );
+		}
+
 		// Delete specific revision
 		check_admin_referer( 'delete_revision_' . $revision_id ); // check nonce
 		wp_delete_post_revision( $revision_id );
