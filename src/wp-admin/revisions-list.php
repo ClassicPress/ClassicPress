@@ -42,7 +42,7 @@ if ( ! empty( $_GET['action'] ) ) {
 			wp_die( __( 'No revision ID.' ) );
 		}
 
-		if ( ! current_user_can( 'delete_post', $revision_id ) ) {
+		if ( ! current_user_can( 'delete_post', $post_id ) ) {
 			wp_die( __( 'Sorry, you are not allowed to delete this revision.' ) );
 		}
 
@@ -55,10 +55,8 @@ if ( ! empty( $_GET['action'] ) ) {
 			wp_die( __( 'Incorrect revision ID.' ) );
 		}
 
-		foreach ( $revision_ids as $revision_id ) {
-			if ( ! current_user_can( 'delete_post', $revision_id ) ) {
-				wp_die( __( 'Sorry, you are not allowed to delete this revision.' ) );
-			}
+		if ( ! current_user_can( 'delete_post', $post_id ) ) {
+			wp_die( __( 'Sorry, you are not allowed to delete this revision.' ) );
 		}
 
 		// Process bulk deletions
