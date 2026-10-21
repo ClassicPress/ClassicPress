@@ -139,7 +139,6 @@ class CP_Post_Revisions_List_Table extends WP_List_Table {
 						return;
 					}
 					$revision_ids = array_map( 'absint', $_GET['revision_ids'] );
-					array_shift( $post_revisions ); // protect latest revision
 
 					$post_id = absint( $_GET['post_parent'] ?? 0 );
 					if ( ! current_user_can( 'delete_post', $post_id ) ) {
@@ -147,7 +146,9 @@ class CP_Post_Revisions_List_Table extends WP_List_Table {
 					}
 
 					$post_revisions = array_keys( wp_get_post_revisions( $post_id ) );
-					$revision_ids   = array_intersect( $revision_ids, $post_revisions );
+					array_shift( $post_revisions ); // protect latest revision
+
+					$revision_ids = array_intersect( $revision_ids, $post_revisions );
 
 					foreach ( $revision_ids as $revision_id ) {
 						wp_delete_post_revision( $revision_id );
