@@ -139,6 +139,7 @@ class CP_Post_Revisions_List_Table extends WP_List_Table {
 						return;
 					}
 					$revision_ids = array_map( 'absint', $_GET['revision_ids'] );
+					array_shift( $post_revisions ); // protect latest revision
 
 					$post_id = absint( $_GET['post_parent'] ?? 0 );
 					if ( ! current_user_can( 'delete_post', $post_id ) ) {
