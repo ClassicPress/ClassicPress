@@ -2414,15 +2414,15 @@ document.addEventListener( 'DOMContentLoaded', function() {
 
 				if ( activeButton === mediaButton ) {
 					fileType = 'all';
-				} else if ( activeButton === galleryButton || dialog.querySelector( '#gallery-button-new' ).className.includes( 'image' ) ) {
+				} else if ( activeButton === galleryButton || dialog.querySelector( '#gallery-button-new' )?.className.includes( 'image' ) ) {
 					fileType = 'image';
 					galleryInsert.textContent = TEXT_WIDGET.insert_gallery;
 					galleryUpdate.textContent = TEXT_WIDGET.update_gallery;
-				} else if ( activeButton === playlistButton || dialog.querySelector( '#gallery-button-new' ).className.includes( 'audio' ) ) {
+				} else if ( activeButton === playlistButton || dialog.querySelector( '#gallery-button-new' )?.className.includes( 'audio' ) ) {
 					fileType = 'audio';
 					galleryInsert.textContent = TEXT_WIDGET.insert_playlist;
 					galleryUpdate.textContent = TEXT_WIDGET.update_playlist;
-				} else if ( activeButton === videoListButton || dialog.querySelector( '#gallery-button-new' ).className.includes( 'video' ) ) {
+				} else if ( activeButton === videoListButton || dialog.querySelector( '#gallery-button-new' )?.className.includes( 'video' ) ) {
 					fileType = 'video';
 					galleryInsert.textContent = TEXT_WIDGET.insert_video_playlist;
 					galleryUpdate.textContent = TEXT_WIDGET.update_video_playlist;
