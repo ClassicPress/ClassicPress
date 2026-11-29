@@ -1255,21 +1255,21 @@ ul.CodeMirror-hints {
 .widget-modal-footer-selection .button-link.clear-selection {
 	color: #d63638;
 }
-.widget-modal-footer-selection-view ul {
+#media-widget-modal .widget-modal-footer-selection-view ul {
 	display: inline-block;
-	height: 40px;
-	width: 40px;
 	margin: 10px;
 	padding: 0;
 }
-.widget-modal-footer-selection-view li {
+#media-widget-modal .widget-modal-footer-selection-view li {
 	margin: 0;
 	padding: 0;
 	box-shadow:
 		0 0 0 1px #fff,
 		0 0 0 3px #2271b1;
 	line-height: 1;
-}	
+	height: 40px;
+	width: 40px;
+}
 .widget-modal-footer-selection .icon {
 	box-shadow: none;
 }
