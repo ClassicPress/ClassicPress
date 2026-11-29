@@ -951,7 +951,7 @@ ul.CodeMirror-hints {
 	margin: 0;
 	line-height: 1.2;
 }
- {
+.widget-modal-details {
 	font-size: 0.875rem;
 	margin-top: 0.875rem;
 	display: none;
