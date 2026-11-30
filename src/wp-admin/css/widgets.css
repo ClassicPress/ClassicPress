@@ -1378,7 +1378,8 @@ ul.CodeMirror-hints {
 -------------------------------------------------------------- */
 @media only screen and (max-width: 900px) {
 	.widget-modal-left-sidebar {
-		display: none;
+		min-width: auto;
+		max-width: 150px;
 	}
 
 	.widget-modal-main {
