@@ -158,6 +158,13 @@ if ( ! function_exists( 'wp_mail' ) ) :
 	 * The default charset is based on the charset used on the blog. The charset can
 	 * be set using the {@see 'wp_mail_charset'} filter.
 	 *
+	 * The CP_MAIL_FROM and CP_MAIL_FROM_NAME constants in wp-config.php set the default sender.
+	 * They work with or without CP_MAIL_HOST.
+	 * A `From:` header and the {@see 'wp_mail_from'} and {@see 'wp_mail_from_name'} filters override them.
+	 *
+	 * The CP_MAIL_HOST constant makes wp_mail() send through a mail server with SMTP.
+	 * See _wp_mail_use_smtp() for the other SMTP constants.
+	 *
 	 * When using the `$embeds` parameter to embed images for use in HTML emails,
 	 * reference the embedded file in your HTML with a `cid:` URL whose value
 	 * matches the file's Content-ID. By default, the Content-ID (`cid`) used for
@@ -175,6 +182,7 @@ if ( ! function_exists( 'wp_mail' ) ) :
 	 *              instead of PHPMailer's default validator.
 	 * @since 6.9.0 Added $embeds parameter.
 	 * @since 6.9.0 Improved Content-Type header handling for multipart messages.
+	 * @since CP-2.8.0 Added the CP_MAIL_* constants.
 	 *
 	 * @global PHPMailer\PHPMailer\PHPMailer $phpmailer
 	 *

@@ -8807,15 +8807,25 @@ function wp_admin_notice( $message, $args = array() ) {
 /**
  * Configures PHPMailer to send through the mail server set in wp-config.php.
  *
- * Uses the CP_MAIL_HOST, CP_MAIL_PORT, CP_MAIL_USER, CP_MAIL_PASSWORD,
- * CP_MAIL_ENCRYPTION and CP_MAIL_TIMEOUT constants.
+ * CP_MAIL_HOST turns on SMTP.
+ * When it is omitted or empty, wp_mail() uses PHP mail() and ignores the other SMTP constants below.
  *
- * This runs before the {@see 'phpmailer_init'} action. A plugin that changes the
- * mailer in that action replaces only the properties it sets. The other properties
- * keep the values from these constants. For example, a plugin that sets only Host
- * and Port still sends with the Username, Password and SMTPAuth values from
- * CP_MAIL_USER and CP_MAIL_PASSWORD. A plugin that sends through its own mail
- * server must set all the SMTP properties, or the site must not define these constants.
+ * - CP_MAIL_PORT: Optional. Defaults to 465 when CP_MAIL_ENCRYPTION is 'ssl', and to 587 otherwise.
+ * - CP_MAIL_ENCRYPTION: Optional. 'tls' (default, STARTTLS), 'ssl' (implicit TLS) or 'none'. Any other value is treated as 'tls'.
+ * - CP_MAIL_USER: Optional. When set, SMTP login is on. When omitted, SMTP login is off.
+ * - CP_MAIL_PASSWORD: Used only with CP_MAIL_USER. Empty when omitted.
+ * - CP_MAIL_TIMEOUT: Optional. Seconds to wait for the mail server. Defaults to 30.
+ *
+ * Empty values count as omitted.
+ *
+ * When the mail server cannot be reached or rejects the login, wp_mail() returns false and fires the {@see 'wp_mail_failed'} action.
+ * The request can wait up to the timeout before that happens.
+ *
+ * This runs before the {@see 'phpmailer_init'} action.
+ * A plugin that changes the mailer in that action replaces only the properties it sets.
+ * The other properties keep the values from these constants.
+ * For example, a plugin that sets only Host and Port still sends with the Username, Password and SMTPAuth values from CP_MAIL_USER and CP_MAIL_PASSWORD.
+ * A plugin that sends through its own mail server must set all the SMTP properties, or the site must not define these constants.
  *
  * @since CP-2.8.0
  * @access private
