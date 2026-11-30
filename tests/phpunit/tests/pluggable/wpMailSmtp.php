@@ -1,6 +1,6 @@
 <?php
 /**
- * Tests for the MAIL_* constants that configure wp_mail() to use SMTP.
+ * Tests for the CP_MAIL_* constants that configure wp_mail() to use SMTP.
  *
  * PHP cannot undefine a constant, so each test runs in a separate process.
  *
@@ -48,8 +48,8 @@ class Tests_Pluggable_wpMailSmtp extends WP_UnitTestCase {
 	 * @preserveGlobalState disabled
 	 */
 	public function test_mail_from_constants_set_sender() {
-		define( 'MAIL_FROM', 'sender@example.com' );
-		define( 'MAIL_FROM_NAME', 'Example Sender' );
+		define( 'CP_MAIL_FROM', 'sender@example.com' );
+		define( 'CP_MAIL_FROM_NAME', 'Example Sender' );
 
 		$mailer = $this->send_test_mail();
 
@@ -62,8 +62,8 @@ class Tests_Pluggable_wpMailSmtp extends WP_UnitTestCase {
 	 * @preserveGlobalState disabled
 	 */
 	public function test_from_header_overrides_mail_from_constants() {
-		define( 'MAIL_FROM', 'sender@example.com' );
-		define( 'MAIL_FROM_NAME', 'Example Sender' );
+		define( 'CP_MAIL_FROM', 'sender@example.com' );
+		define( 'CP_MAIL_FROM_NAME', 'Example Sender' );
 
 		$mailer = $this->send_test_mail( 'From: Header Sender <header@example.com>' );
 
@@ -76,7 +76,7 @@ class Tests_Pluggable_wpMailSmtp extends WP_UnitTestCase {
 	 * @preserveGlobalState disabled
 	 */
 	public function test_mail_host_uses_tls_on_port_587_by_default() {
-		define( 'MAIL_HOST', 'smtp.example.com' );
+		define( 'CP_MAIL_HOST', 'smtp.example.com' );
 
 		$mailer = $this->send_test_mail();
 
@@ -85,6 +85,7 @@ class Tests_Pluggable_wpMailSmtp extends WP_UnitTestCase {
 		$this->assertSame( 587, $mailer->Port );
 		$this->assertSame( 'tls', $mailer->SMTPSecure );
 		$this->assertTrue( $mailer->SMTPAutoTLS );
+		$this->assertSame( 30, $mailer->Timeout );
 	}
 
 	/**
@@ -92,8 +93,8 @@ class Tests_Pluggable_wpMailSmtp extends WP_UnitTestCase {
 	 * @preserveGlobalState disabled
 	 */
 	public function test_ssl_encryption_uses_port_465_by_default() {
-		define( 'MAIL_HOST', 'smtp.example.com' );
-		define( 'MAIL_ENCRYPTION', 'SSL' );
+		define( 'CP_MAIL_HOST', 'smtp.example.com' );
+		define( 'CP_MAIL_ENCRYPTION', 'SSL' );
 
 		$mailer = $this->send_test_mail();
 
@@ -106,9 +107,9 @@ class Tests_Pluggable_wpMailSmtp extends WP_UnitTestCase {
 	 * @preserveGlobalState disabled
 	 */
 	public function test_mail_port_overrides_default_port() {
-		define( 'MAIL_HOST', 'smtp.example.com' );
-		define( 'MAIL_ENCRYPTION', 'ssl' );
-		define( 'MAIL_PORT', '2465' );
+		define( 'CP_MAIL_HOST', 'smtp.example.com' );
+		define( 'CP_MAIL_ENCRYPTION', 'ssl' );
+		define( 'CP_MAIL_PORT', '2465' );
 
 		$mailer = $this->send_test_mail();
 
@@ -119,10 +120,23 @@ class Tests_Pluggable_wpMailSmtp extends WP_UnitTestCase {
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
 	 */
+	public function test_mail_timeout_overrides_default_timeout() {
+		define( 'CP_MAIL_HOST', 'smtp.example.com' );
+		define( 'CP_MAIL_TIMEOUT', '45' );
+
+		$mailer = $this->send_test_mail();
+
+		$this->assertSame( 45, $mailer->Timeout );
+	}
+
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
 	public function test_mail_user_turns_on_smtp_auth() {
-		define( 'MAIL_HOST', 'smtp.example.com' );
-		define( 'MAIL_USER', 'smtp-user' );
-		define( 'MAIL_PASSWORD', 'smtp-password' );
+		define( 'CP_MAIL_HOST', 'smtp.example.com' );
+		define( 'CP_MAIL_USER', 'smtp-user' );
+		define( 'CP_MAIL_PASSWORD', 'smtp-password' );
 
 		$mailer = $this->send_test_mail();
 
@@ -136,7 +150,7 @@ class Tests_Pluggable_wpMailSmtp extends WP_UnitTestCase {
 	 * @preserveGlobalState disabled
 	 */
 	public function test_smtp_auth_is_off_without_mail_user() {
-		define( 'MAIL_HOST', 'smtp.example.com' );
+		define( 'CP_MAIL_HOST', 'smtp.example.com' );
 
 		$mailer = $this->send_test_mail();
 
@@ -148,8 +162,8 @@ class Tests_Pluggable_wpMailSmtp extends WP_UnitTestCase {
 	 * @preserveGlobalState disabled
 	 */
 	public function test_none_encryption_turns_off_tls() {
-		define( 'MAIL_HOST', 'smtp.example.com' );
-		define( 'MAIL_ENCRYPTION', 'none' );
+		define( 'CP_MAIL_HOST', 'smtp.example.com' );
+		define( 'CP_MAIL_ENCRYPTION', 'none' );
 
 		$mailer = $this->send_test_mail();
 

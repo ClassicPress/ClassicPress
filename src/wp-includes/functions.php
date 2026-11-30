@@ -8807,7 +8807,15 @@ function wp_admin_notice( $message, $args = array() ) {
 /**
  * Configures PHPMailer to send through the mail server set in wp-config.php.
  *
- * Uses the MAIL_HOST, MAIL_PORT, MAIL_USER, MAIL_PASSWORD and MAIL_ENCRYPTION constants.
+ * Uses the CP_MAIL_HOST, CP_MAIL_PORT, CP_MAIL_USER, CP_MAIL_PASSWORD,
+ * CP_MAIL_ENCRYPTION and CP_MAIL_TIMEOUT constants.
+ *
+ * This runs before the {@see 'phpmailer_init'} action. A plugin that changes the
+ * mailer in that action replaces only the properties it sets. The other properties
+ * keep the values from these constants. For example, a plugin that sets only Host
+ * and Port still sends with the Username, Password and SMTPAuth values from
+ * CP_MAIL_USER and CP_MAIL_PASSWORD. A plugin that sends through its own mail
+ * server must set all the SMTP properties, or the site must not define these constants.
  *
  * @since CP-2.8.0
  * @access private
@@ -8818,15 +8826,17 @@ function _wp_mail_use_smtp( $phpmailer ) {
 	$encryption = _wp_mail_get_smtp_encryption();
 
 	$phpmailer->isSMTP();
-	$phpmailer->Host = MAIL_HOST;
+	$phpmailer->Host = CP_MAIL_HOST;
 	$phpmailer->Port = _wp_mail_get_smtp_port( $encryption );
+
+	$phpmailer->Timeout = _wp_mail_get_smtp_timeout();
 
 	_wp_mail_set_smtp_auth( $phpmailer );
 	_wp_mail_set_smtp_encryption( $phpmailer, $encryption );
 }
 
 /**
- * Gets the SMTP encryption type from MAIL_ENCRYPTION.
+ * Gets the SMTP encryption type from CP_MAIL_ENCRYPTION.
  *
  * @since CP-2.8.0
  * @access private
@@ -8834,15 +8844,15 @@ function _wp_mail_use_smtp( $phpmailer ) {
  * @return string 'tls', 'ssl' or 'none'. Defaults to 'tls'.
  */
 function _wp_mail_get_smtp_encryption() {
-	if ( ! defined( 'MAIL_ENCRYPTION' ) ) {
+	if ( ! defined( 'CP_MAIL_ENCRYPTION' ) ) {
 		return 'tls';
 	}
 
-	return strtolower( (string) MAIL_ENCRYPTION );
+	return strtolower( (string) CP_MAIL_ENCRYPTION );
 }
 
 /**
- * Gets the SMTP port from MAIL_PORT, or the default port for the encryption type.
+ * Gets the SMTP port from CP_MAIL_PORT, or the default port for the encryption type.
  *
  * @since CP-2.8.0
  * @access private
@@ -8851,8 +8861,8 @@ function _wp_mail_get_smtp_encryption() {
  * @return int The SMTP port.
  */
 function _wp_mail_get_smtp_port( $encryption ) {
-	if ( defined( 'MAIL_PORT' ) && MAIL_PORT ) {
-		return (int) MAIL_PORT;
+	if ( defined( 'CP_MAIL_PORT' ) && CP_MAIL_PORT ) {
+		return (int) CP_MAIL_PORT;
 	}
 
 	if ( 'ssl' === $encryption ) {
@@ -8863,7 +8873,25 @@ function _wp_mail_get_smtp_port( $encryption ) {
 }
 
 /**
- * Sets SMTP authentication from MAIL_USER and MAIL_PASSWORD.
+ * Gets the SMTP timeout in seconds from CP_MAIL_TIMEOUT.
+ *
+ * PHPMailer waits up to 300 seconds by default, which can hang a request.
+ *
+ * @since CP-2.8.0
+ * @access private
+ *
+ * @return int The SMTP timeout in seconds. Defaults to 30.
+ */
+function _wp_mail_get_smtp_timeout() {
+	if ( defined( 'CP_MAIL_TIMEOUT' ) && CP_MAIL_TIMEOUT ) {
+		return (int) CP_MAIL_TIMEOUT;
+	}
+
+	return 30;
+}
+
+/**
+ * Sets SMTP authentication from CP_MAIL_USER and CP_MAIL_PASSWORD.
  *
  * @since CP-2.8.0
  * @access private
@@ -8871,17 +8899,17 @@ function _wp_mail_get_smtp_port( $encryption ) {
  * @param PHPMailer\PHPMailer\PHPMailer $phpmailer The PHPMailer instance.
  */
 function _wp_mail_set_smtp_auth( $phpmailer ) {
-	if ( ! defined( 'MAIL_USER' ) || ! MAIL_USER ) {
+	if ( ! defined( 'CP_MAIL_USER' ) || ! CP_MAIL_USER ) {
 		$phpmailer->SMTPAuth = false;
 		return;
 	}
 
 	$phpmailer->SMTPAuth = true;
-	$phpmailer->Username = MAIL_USER;
+	$phpmailer->Username = CP_MAIL_USER;
 	$phpmailer->Password = '';
 
-	if ( defined( 'MAIL_PASSWORD' ) ) {
-		$phpmailer->Password = MAIL_PASSWORD;
+	if ( defined( 'CP_MAIL_PASSWORD' ) ) {
+		$phpmailer->Password = CP_MAIL_PASSWORD;
 	}
 }
 
