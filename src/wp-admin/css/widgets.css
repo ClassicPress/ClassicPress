@@ -951,11 +951,6 @@ ul.CodeMirror-hints {
 	margin: 0;
 	line-height: 1.2;
 }
-.widget-modal-details {
-	font-size: 0.875rem;
-	margin-top: 0.875rem;
-	display: none;
-}
 .widget-modal-close {
 	width: 46px;
 	height: 46px;
@@ -1418,10 +1413,6 @@ ul.CodeMirror-hints {
 }
 
 @media only screen and (max-width: 900px) {
-	.widget-modal-details {
-		display: block;
-	}
-
 	.widget-modal-content {
 		flex-direction: column;
 	}
