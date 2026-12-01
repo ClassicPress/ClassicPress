@@ -879,8 +879,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 					}
 				}
 
-				checkWindowWidth();
-
 				if ( result.data.length === 0 ) {
 
 					// Reset pagination
@@ -1836,7 +1834,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 			image.alt = alt;
 			image.width = width;
 			image.height = height;
-			checkWindowWidth();
 
 			imageSize       = dialog.querySelector( '#image-details-size' );
 			linkTo          = dialog.querySelector( '#image-details-link-to' );
@@ -2197,26 +2194,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 		.catch( function( error ) {
 			console.error( 'Error:', error );
 		} );
-	}
-
-	/* Enable choosing of panel on narrow screen */
-	function checkWindowWidth() {
-		var itemAdd, embed, details;
-		if ( dialog.querySelector( '#widget-modal-media-content' ) && window.innerWidth < 901 ) {
-			details = dialog.querySelector( 'details' );
-			details.removeAttribute( 'hidden' );
-			details.addEventListener( 'toggle', function( e ) {
-				if ( e.target.open ) {
-					itemAdd = dialog.querySelector( '#menu-item-add' );
-					itemAdd.removeAttribute( 'hidden' );
-					itemAdd.setAttribute( 'aria-selected', true );
-					embed = dialog.querySelector( '#menu-item-embed' );
-					embed.removeAttribute( 'hidden' );
-					details.append( itemAdd );
-					details.append( embed );
-				}
-			} );
-		}
 	}
 
 	/**
