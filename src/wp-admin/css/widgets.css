@@ -1247,7 +1247,7 @@ ul.CodeMirror-hints {
 .widget-modal-footer-selection .count {
 	font-weight: 600;
 }
-.widget-modal-footer-selection .button-link.clear-selection {
+.widget-modal-footer-selection .button-link. {
 	color: #d63638;
 }
 #media-widget-modal .widget-modal-footer-selection-view ul {
@@ -1494,6 +1494,7 @@ ul.CodeMirror-hints {
 		min-height: 40px;
 	}
 
+	#widget-modal button.check,
 	#widget-modal button.clear-selection	{
 		min-height: auto;
 	}
