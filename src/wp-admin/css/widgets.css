@@ -1395,7 +1395,12 @@ ul.CodeMirror-hints {
 
 /* =Media Queries
 -------------------------------------------------------------- */
-@media only screen and (max-width: 1000px) {
+@media only screen and (max-width: 1200px) {
+	.widget-modal-left-sidebar {
+		width: 140px;
+		min-width: 140px;
+	}
+
 	.widget-modal-right-sidebar {
 		width: 220px;
 		min-width: 220px;
@@ -1413,10 +1418,6 @@ ul.CodeMirror-hints {
 }
 
 @media only screen and (max-width: 900px) {
-	.widget-modal-left-sidebar {
-		display: none;
-	}
-
 	.widget-modal-details {
 		display: block;
 	}
@@ -1440,7 +1441,8 @@ ul.CodeMirror-hints {
 		padding: 0;
 	}
 
-	.widget-modal-right-sidebar-info {
+	.widget-modal-right-sidebar-info,
+	.widget-modal-gallery-settings {
 		padding: 1em;
 	}
 
@@ -1474,6 +1476,20 @@ ul.CodeMirror-hints {
 }
 
 @media screen and (max-width: 782px) {
+	.widget-modal-left-sidebar {
+		width: 100px;
+		min-width: 100px;
+	}
+
+	.widget-modal-header-buttons {
+		flex-direction: column;
+	}
+
+	.widget-modal-pages {
+		margin: 0;
+		padding: 1em;
+	}
+
 	.widgets-holder-wrap .widget-inside input[type="checkbox"],
 	.widgets-holder-wrap .widget-inside input[type="radio"],
 	.editwidget .widget-inside input[type="checkbox"], /* Selectors for the "accessibility mode" page. */
@@ -1489,17 +1505,6 @@ ul.CodeMirror-hints {
 
 	#widget-modal button.clear-selection	{
 		min-height: auto;
-	}
-}
-
-@media screen and (max-width: 690px) {
-	.widget-modal-header-buttons {
-		flex-direction: column;
-	}
-
-	.widget-modal-pages {
-		margin: 0;
-		padding: 1em;
 	}
 }
 
