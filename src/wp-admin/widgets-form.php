@@ -555,9 +555,6 @@ foreach ( $theme_sidebars as $sidebar => $registered_sidebar ) {
 					<div id="widget-modal-title" class="widget-modal-title">
 						<h2><?php esc_html_e( 'Media Library' ); ?></h2>
 					</div>
-					<details class="widget-modal-details" hidden>
-						<summary><?php esc_html_e( 'Menu' ); ?></summary>
-					</details>
 					<button id="widget-modal-close" type="button" class="widget-modal-close" autofocus>
 						<span id="widget-modal-icon" class="widget-modal-icon">
 							<span class="screen-reader-text"><?php esc_html_e( 'Close dialog' ); ?></span>
