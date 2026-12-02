@@ -163,7 +163,7 @@ if ( ! function_exists( 'wp_mail' ) ) :
 	 * A `From:` header and the {@see 'wp_mail_from'} and {@see 'wp_mail_from_name'} filters override them.
 	 *
 	 * The CP_MAIL_HOST constant makes wp_mail() send through a mail server with SMTP.
-	 * See _wp_mail_use_smtp() for the other SMTP constants.
+	 * See _cp_mail_use_smtp() for the other SMTP constants.
 	 *
 	 * When using the `$embeds` parameter to embed images for use in HTML emails,
 	 * reference the embedded file in your HTML with a `cid:` URL whose value
@@ -521,7 +521,7 @@ if ( ! function_exists( 'wp_mail' ) ) :
 		 * This runs before the `phpmailer_init` action, so plugins can still override it.
 		 */
 		if ( defined( 'CP_MAIL_HOST' ) && CP_MAIL_HOST ) {
-			_wp_mail_use_smtp( $phpmailer );
+			_cp_mail_use_smtp( $phpmailer );
 		}
 
 		// Set Content-Type and charset.

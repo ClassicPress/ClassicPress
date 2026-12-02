@@ -8,7 +8,7 @@
  * @group mail
  *
  * @covers ::wp_mail
- * @covers ::_wp_mail_use_smtp
+ * @covers ::_cp_mail_use_smtp
  */
 class Tests_Pluggable_wpMailSmtp extends WP_UnitTestCase {
 	public function set_up() {

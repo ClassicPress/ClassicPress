@@ -8832,17 +8832,17 @@ function wp_admin_notice( $message, $args = array() ) {
  *
  * @param PHPMailer\PHPMailer\PHPMailer $phpmailer The PHPMailer instance.
  */
-function _wp_mail_use_smtp( $phpmailer ) {
-	$encryption = _wp_mail_get_smtp_encryption();
+function _cp_mail_use_smtp( $phpmailer ) {
+	$encryption = _cp_mail_get_smtp_encryption();
 
 	$phpmailer->isSMTP();
 	$phpmailer->Host = CP_MAIL_HOST;
-	$phpmailer->Port = _wp_mail_get_smtp_port( $encryption );
+	$phpmailer->Port = _cp_mail_get_smtp_port( $encryption );
 
-	$phpmailer->Timeout = _wp_mail_get_smtp_timeout();
+	$phpmailer->Timeout = _cp_mail_get_smtp_timeout();
 
-	_wp_mail_set_smtp_auth( $phpmailer );
-	_wp_mail_set_smtp_encryption( $phpmailer, $encryption );
+	_cp_mail_set_smtp_auth( $phpmailer );
+	_cp_mail_set_smtp_encryption( $phpmailer, $encryption );
 }
 
 /**
@@ -8853,7 +8853,7 @@ function _wp_mail_use_smtp( $phpmailer ) {
  *
  * @return string 'tls', 'ssl' or 'none'. Defaults to 'tls'.
  */
-function _wp_mail_get_smtp_encryption() {
+function _cp_mail_get_smtp_encryption() {
 	if ( ! defined( 'CP_MAIL_ENCRYPTION' ) ) {
 		return 'tls';
 	}
@@ -8870,7 +8870,7 @@ function _wp_mail_get_smtp_encryption() {
  * @param string $encryption The encryption type.
  * @return int The SMTP port.
  */
-function _wp_mail_get_smtp_port( $encryption ) {
+function _cp_mail_get_smtp_port( $encryption ) {
 	if ( defined( 'CP_MAIL_PORT' ) && CP_MAIL_PORT ) {
 		return (int) CP_MAIL_PORT;
 	}
@@ -8892,7 +8892,7 @@ function _wp_mail_get_smtp_port( $encryption ) {
  *
  * @return int The SMTP timeout in seconds. Defaults to 30.
  */
-function _wp_mail_get_smtp_timeout() {
+function _cp_mail_get_smtp_timeout() {
 	if ( defined( 'CP_MAIL_TIMEOUT' ) && CP_MAIL_TIMEOUT ) {
 		return (int) CP_MAIL_TIMEOUT;
 	}
@@ -8908,7 +8908,7 @@ function _wp_mail_get_smtp_timeout() {
  *
  * @param PHPMailer\PHPMailer\PHPMailer $phpmailer The PHPMailer instance.
  */
-function _wp_mail_set_smtp_auth( $phpmailer ) {
+function _cp_mail_set_smtp_auth( $phpmailer ) {
 	if ( ! defined( 'CP_MAIL_USER' ) || ! CP_MAIL_USER ) {
 		$phpmailer->SMTPAuth = false;
 		return;
@@ -8932,7 +8932,7 @@ function _wp_mail_set_smtp_auth( $phpmailer ) {
  * @param PHPMailer\PHPMailer\PHPMailer $phpmailer  The PHPMailer instance.
  * @param string                        $encryption The encryption type.
  */
-function _wp_mail_set_smtp_encryption( $phpmailer, $encryption ) {
+function _cp_mail_set_smtp_encryption( $phpmailer, $encryption ) {
 	if ( 'none' === $encryption ) {
 		$phpmailer->SMTPSecure  = '';
 		$phpmailer->SMTPAutoTLS = false;
