@@ -879,8 +879,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 					}
 				}
 
-				checkWindowWidth();
-
 				if ( result.data.length === 0 ) {
 
 					// Reset pagination
@@ -1836,7 +1834,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 			image.alt = alt;
 			image.width = width;
 			image.height = height;
-			checkWindowWidth();
 
 			imageSize       = dialog.querySelector( '#image-details-size' );
 			linkTo          = dialog.querySelector( '#image-details-link-to' );
@@ -2199,26 +2196,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 		} );
 	}
 
-	/* Enable choosing of panel on narrow screen */
-	function checkWindowWidth() {
-		var itemAdd, embed, details;
-		if ( dialog.querySelector( '#widget-modal-media-content' ) && window.innerWidth < 901 ) {
-			details = dialog.querySelector( 'details' );
-			details.removeAttribute( 'hidden' );
-			details.addEventListener( 'toggle', function( e ) {
-				if ( e.target.open ) {
-					itemAdd = dialog.querySelector( '#menu-item-add' );
-					itemAdd.removeAttribute( 'hidden' );
-					itemAdd.setAttribute( 'aria-selected', true );
-					embed = dialog.querySelector( '#menu-item-embed' );
-					embed.removeAttribute( 'hidden' );
-					details.append( itemAdd );
-					details.append( embed );
-				}
-			} );
-		}
-	}
-
 	/**
 	 * Close modal by clicking button.
 	 *
@@ -2414,15 +2391,15 @@ document.addEventListener( 'DOMContentLoaded', function() {
 
 				if ( activeButton === mediaButton ) {
 					fileType = 'all';
-				} else if ( activeButton === galleryButton || dialog.querySelector( '#gallery-button-new' ).className.includes( 'image' ) ) {
+				} else if ( activeButton === galleryButton || dialog.querySelector( '#gallery-button-new' )?.className.includes( 'image' ) ) {
 					fileType = 'image';
 					galleryInsert.textContent = TEXT_WIDGET.insert_gallery;
 					galleryUpdate.textContent = TEXT_WIDGET.update_gallery;
-				} else if ( activeButton === playlistButton || dialog.querySelector( '#gallery-button-new' ).className.includes( 'audio' ) ) {
+				} else if ( activeButton === playlistButton || dialog.querySelector( '#gallery-button-new' )?.className.includes( 'audio' ) ) {
 					fileType = 'audio';
 					galleryInsert.textContent = TEXT_WIDGET.insert_playlist;
 					galleryUpdate.textContent = TEXT_WIDGET.update_playlist;
-				} else if ( activeButton === videoListButton || dialog.querySelector( '#gallery-button-new' ).className.includes( 'video' ) ) {
+				} else if ( activeButton === videoListButton || dialog.querySelector( '#gallery-button-new' )?.className.includes( 'video' ) ) {
 					fileType = 'video';
 					galleryInsert.textContent = TEXT_WIDGET.insert_video_playlist;
 					galleryUpdate.textContent = TEXT_WIDGET.update_video_playlist;
