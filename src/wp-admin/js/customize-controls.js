@@ -1564,7 +1564,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 				// Append cloned template and show relevant elements
 				header.append( dialogButtons );
 				header.after( dialogContent );
-				checkWindowWidth();
 
 				addButton = dialog.querySelector( '#media-button-insert' );
 				addButton.textContent = 'Select';
@@ -2123,22 +2122,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 			_updatedControlsWatcher[ parent.closest( 'li' ).dataset.settingId ] = '';
 		}
 		markChangesetDirty();
-	}
-
-	/* Enable choosing of panel on narrow screen */
-	function checkWindowWidth() {
-		var embed, details;
-		if ( dialog.querySelector( '#widget-modal-media-content' ) && window.innerWidth < 901 ) {
-			details = dialog.querySelector( 'details' );
-			details.removeAttribute( 'hidden' );
-			details.addEventListener( 'toggle', function( e ) {
-				if ( e.target.open ) {
-					embed = dialog.querySelector( '#menu-item-embed' );
-					embed.removeAttribute( 'hidden' );
-					details.append( embed );
-				}
-			} );
-		}
 	}
 
 	/**
