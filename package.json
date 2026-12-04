@@ -10,7 +10,7 @@
   "license": "GPL-2.0+",
   "devDependencies": {
     "@lodder/grunt-postcss": "3.1.1",
-    "@rollup/plugin-commonjs": "29.0.3",
+    "@rollup/plugin-commonjs": "29.1.0",
     "autoprefixer": "10.7.1",
     "grunt": "1.6.3",
     "grunt-banner": "0.6.0",
