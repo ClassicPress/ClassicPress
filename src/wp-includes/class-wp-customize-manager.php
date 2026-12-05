@@ -4168,7 +4168,7 @@ final class WP_Customize_Manager {
 					$id,
 					sprintf(
 						'<a href="%1$s">%2$s</a>',
-						esc_url( 'https://developer.wordpress.org/reference/hooks/customize_loaded_components/' ),
+						esc_url( 'https://docs.classicpress.net/reference/hooks/customize_loaded_components/' ),
 						'<code>customize_loaded_components</code>'
 					)
 				),
@@ -5528,7 +5528,7 @@ final class WP_Customize_Manager {
 		$section_description .= __( 'Add your own CSS code here to customize the appearance and layout of your site.' );
 		$section_description .= sprintf(
 			' <a href="%1$s" class="external-link" target="_blank">%2$s<span class="screen-reader-text"> %3$s</span></a>',
-			esc_url( __( 'https://wordpress.org/documentation/article/css/' ) ),
+			esc_url( __( 'https://docs.classicpress.net/user-guides/advanced-classicpress-guides/custom-css/' ) ),
 			__( 'Learn more about CSS' ),
 			/* translators: Hidden accessibility text. */
 			__( '(opens in a new tab)' )
