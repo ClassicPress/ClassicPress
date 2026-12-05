@@ -771,7 +771,7 @@ function post_excerpt_meta_box( $post ) {
 	printf(
 		/* translators: %s: Documentation URL. */
 		__( 'Excerpts are optional hand-crafted summaries of your content that can be used in your theme. <a href="%s">Learn more about manual excerpts</a>.' ),
-		__( 'https://wordpress.org/documentation/article/what-is-an-excerpt-classic-editor/' )
+		__( 'https://docs.classicpress.net/user-guides/using-classicpress/excerpt/' )
 	);
 	?>
 </p>
@@ -809,7 +809,7 @@ function post_trackback_meta_box( $post ) {
 	printf(
 		/* translators: %s: Documentation URL. */
 		__( 'Trackbacks are a way to notify legacy blog systems that you&#8217;ve linked to them. If you link other ClassicPress sites, they&#8217;ll be notified automatically using <a href="%s">pingbacks</a>, no other action necessary.' ),
-		__( 'https://wordpress.org/documentation/article/introduction-to-blogging/#comments' )
+		__( 'https://docs.classicpress.net/user-guides/using-classicpress/settings-discussion-screen/' )
 	);
 	?>
 </p>
