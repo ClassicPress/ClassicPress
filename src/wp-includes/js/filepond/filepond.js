@@ -1,5 +1,5 @@
 /*!
- * FilePond 4.32.15
+ * FilePond 4.32.16
  * Licensed under MIT, https://opensource.org/licenses/MIT/
  * Please visit https://pqina.nl/filepond/ for details.
  */
