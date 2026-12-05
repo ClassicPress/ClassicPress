@@ -1251,7 +1251,8 @@ ul.CodeMirror-hints {
 	color: #d63638;
 }
 #media-widget-modal .widget-modal-footer-selection-view ul {
-	display: inline-block;
+	display: flex;
+	gap: 1em;
 	margin: 10px;
 	padding: 0;
 }
@@ -1264,6 +1265,9 @@ ul.CodeMirror-hints {
 	line-height: 1;
 	height: 40px;
 	width: 40px;
+}
+.widget-modal-footer-selection-view li:nth-of-type(n+11) {
+	display: none;
 }
 .widget-modal-footer-selection .icon {
 	box-shadow: none;
@@ -1410,6 +1414,10 @@ ul.CodeMirror-hints {
 		width: 100%;
 		display: block;
 	}
+
+	.widget-modal-footer-selection-view li:nth-of-type(n+6) {
+		display: none;
+	}
 }
 
 @media only screen and (max-width: 900px) {
@@ -1463,6 +1471,10 @@ ul.CodeMirror-hints {
 
 	#widget-modal button.widget-modal-close {
 		max-height: 46px;
+	}
+
+	.widget-modal-footer-selection-view {
+		display: none;
 	}
 }
 
