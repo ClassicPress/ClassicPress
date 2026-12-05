@@ -846,7 +846,7 @@ function post_custom_meta_box( $post ) {
 	printf(
 		/* translators: %s: Documentation URL. */
 		__( 'Custom fields can be used to add extra metadata to a post that you can <a href="%s">use in your theme</a>.' ),
-		__( 'https://wordpress.org/documentation/article/assign-custom-fields/' )
+		__( 'https://docs.classicpress.net/user-guides/advanced-classicpress-guides/custom-fields/' )
 	);
 	?>
 </p>
@@ -870,7 +870,7 @@ function post_comment_status_meta_box( $post ) {
 		printf(
 			/* translators: %s: Documentation URL. */
 			__( 'Allow <a href="%s">trackbacks and pingbacks</a>' ),
-			__( 'https://wordpress.org/documentation/article/introduction-to-blogging/#managing-comments' )
+			__( 'https://docs.classicpress.net/user-guides/using-classicpress/settings-discussion-screen/' )
 		);
 		?>
 	</label>
