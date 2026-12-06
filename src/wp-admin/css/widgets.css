@@ -1250,6 +1250,10 @@ ul.CodeMirror-hints {
 .widget-modal-footer-selection .button-link.clear-selection {
 	color: #d63638;
 }
+.widget-modal-footer-selection-view {
+	width: 400px;
+	overflow: hidden;
+}
 #media-widget-modal .widget-modal-footer-selection-view ul {
 	display: flex;
 	gap: 1em;
@@ -1265,10 +1269,6 @@ ul.CodeMirror-hints {
 	line-height: 1;
 	height: 40px;
 	width: 40px;
-}
-.widget-modal-footer-selection-view {
-	width: 400px;
-	overflow: hidden;
 }
 .widget-modal-footer-selection .icon {
 	box-shadow: none;
@@ -1418,7 +1418,6 @@ ul.CodeMirror-hints {
 
 	.widget-modal-footer-selection-view {
 		width: 200px;
-		overflow: hidden;
 	}
 }
 
