@@ -1251,7 +1251,7 @@ ul.CodeMirror-hints {
 	color: #d63638;
 }
 .widget-modal-footer-selection-view {
-	width: 400px;
+	max-width: 400px;
 	overflow: hidden;
 }
 #media-widget-modal .widget-modal-footer-selection-view ul {
@@ -1417,7 +1417,7 @@ ul.CodeMirror-hints {
 	}
 
 	.widget-modal-footer-selection-view {
-		width: 200px;
+		max-width: 200px;
 	}
 }
 
