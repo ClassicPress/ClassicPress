@@ -365,9 +365,9 @@ switch ( $action ) {
 						<td>
 							<label for="comment_shortcuts">
 								<input type="checkbox" name="comment_shortcuts" id="comment_shortcuts" value="true" <?php checked( 'true', $profile_user->comment_shortcuts ); ?>>
-								<?php _e( 'Enable keyboard shortcuts for comment moderation.' ); ?>
+								<?php _e( 'Enable keyboard shortcuts.' ); ?>
 							</label>
-							<?php _e( '<a href="https://wordpress.org/documentation/article/keyboard-shortcuts-classic-editor/#keyboard-shortcuts-for-comments">Documentation on Keyboard Shortcuts</a>' ); ?>
+							<?php _e( '<a href="https://docs.classicpress.net/user-guides/using-classicpress/keyboard-shortcuts/">Documentation on Keyboard Shortcuts</a>' ); ?>
 						</td>
 					</tr>
 					<?php endif; ?>

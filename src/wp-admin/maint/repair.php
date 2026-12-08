@@ -159,7 +159,7 @@ if ( ! defined( 'WP_ALLOW_REPAIR' ) || ! WP_ALLOW_REPAIR ) {
 		printf(
 			/* translators: %s: URL to "Fixing WordPress" forum. */
 			'<p>' . __( 'Some database problems could not be repaired. Please copy-and-paste the following list of errors to the <a href="%s">ClassicPress support forums</a> to get additional assistance.' ) . '</p>',
-			__( 'https://wordpress.org/support/forum/how-to-and-troubleshooting' )
+			__( 'https://forums.classicpress.net/c/support' )
 		);
 		$problem_output = '';
 		foreach ( $problems as $table => $problem ) {

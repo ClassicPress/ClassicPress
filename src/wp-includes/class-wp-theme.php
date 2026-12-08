@@ -344,7 +344,7 @@ final class WP_Theme implements ArrayAccess {
 					__( 'Template is missing. Standalone themes need to have a %1$s or %2$s template file. <a href="%3$s">Child themes</a> need to have a %4$s header in the %5$s stylesheet.' ),
 					'<code>templates/index.html</code>',
 					'<code>index.php</code>',
-					__( 'https://developer.wordpress.org/themes/advanced-topics/child-themes/' ),
+					__( 'https://docs.classicpress.net/user-guides/advanced-classicpress-guides/creating-a-child-theme/' ),
 					'<code>Template</code>',
 					'<code>style.css</code>'
 				);
