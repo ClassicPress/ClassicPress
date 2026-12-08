@@ -1,13 +1,7 @@
 {
-<<<<<<< HEAD
   "name": "ClassicPress",
   "version": "2.7.4+dev",
   "description": "ClassicPress is web software you can use to create a beautiful website or blog.",
-=======
-	"name": "WordPress",
-	"version": "6.2.15",
-	"description": "WordPress is open source software you can use to create a beautiful website, blog, or app.",
->>>>>>> a45b2c46c5 (WordPress 6.2.15.)
   "repository": {
     "type": "git",
     "url": "https://github.com/ClassicPress/ClassicPress"
