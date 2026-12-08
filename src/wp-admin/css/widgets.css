@@ -1250,8 +1250,13 @@ ul.CodeMirror-hints {
 .widget-modal-footer-selection .button-link.clear-selection {
 	color: #d63638;
 }
+.widget-modal-footer-selection-view {
+	max-width: 400px;
+	overflow: hidden;
+}
 #media-widget-modal .widget-modal-footer-selection-view ul {
-	display: inline-block;
+	display: flex;
+	gap: 1em;
 	margin: 10px;
 	padding: 0;
 }
@@ -1410,6 +1415,10 @@ ul.CodeMirror-hints {
 		width: 100%;
 		display: block;
 	}
+
+	.widget-modal-footer-selection-view {
+		max-width: 200px;
+	}
 }
 
 @media only screen and (max-width: 900px) {
@@ -1497,6 +1506,10 @@ ul.CodeMirror-hints {
 	#widget-modal button.check,
 	#widget-modal button.clear-selection	{
 		min-height: auto;
+	}
+
+	.widget-modal-footer-selection-view {
+		display: none;
 	}
 }
 
