@@ -902,13 +902,8 @@ function confirm_delete_users( $users ) {
 			}
 			?>
 			<tr>
-<<<<<<< HEAD
-				<th scope="row"><?php echo $delete_user->user_login; ?>
-					<?php echo '<input type="hidden" name="user[]" value="' . esc_attr( $user_id ) . '">' . "\n"; ?>
-=======
 				<th scope="row"><?php echo esc_html( $delete_user->user_login ); ?>
-					<?php echo '<input type="hidden" name="user[]" value="' . esc_attr( $user_id ) . '" />' . "\n"; ?>
->>>>>>> 665a233f03 (Security: Backport the WordPress 7.1.4 security fixes to the 6.2 branch.)
+					<?php echo '<input type="hidden" name="user[]" value="' . esc_attr( $user_id ) . '">' . "\n"; ?>
 				</th>
 			<?php
 			$blogs = get_blogs_of_user( $user_id, true );

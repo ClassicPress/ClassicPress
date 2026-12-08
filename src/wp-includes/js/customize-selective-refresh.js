@@ -405,7 +405,7 @@ wp.customize.selectiveRefresh = ( function( api ) {
 		if ( selector ) {
 			selector += ', ';
 		}
-		selector += '[data-customize-partial-id="' + partial.id + '"]';
+		selector += '[data-customize-partial-id="' + CSS.escape( partial.id ) + '"]';
 
 		elements = document.querySelectorAll( selector );
 		return Array.prototype.slice.call( elements ).map( function( el ) {

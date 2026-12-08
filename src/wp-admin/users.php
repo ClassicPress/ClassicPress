@@ -346,11 +346,7 @@ switch ( $wp_list_table->current_action() ) {
 				echo '<li>' . sprintf( __( 'ID #%1$s: %2$s <strong>The current user will not be deleted.</strong>' ), $id, esc_html( $user->user_login ) ) . "</li>\n";
 			} else {
 				/* translators: 1: User ID, 2: User login. */
-<<<<<<< HEAD
-				echo '<li><input type="hidden" name="users[]" value="' . esc_attr( $id ) . '">' . sprintf( __( 'ID #%1$s: %2$s' ), $id, $user->user_login ) . "</li>\n";
-=======
-				echo '<li><input type="hidden" name="users[]" value="' . esc_attr( $id ) . '" />' . sprintf( __( 'ID #%1$s: %2$s' ), $id, esc_html( $user->user_login ) ) . "</li>\n";
->>>>>>> 665a233f03 (Security: Backport the WordPress 7.1.4 security fixes to the 6.2 branch.)
+				echo '<li><input type="hidden" name="users[]" value="' . esc_attr( $id ) . '">' . sprintf( __( 'ID #%1$s: %2$s' ), $id, esc_html( $user->user_login ) ) . "</li>\n";
 				$go_delete++;
 			}
 		}
@@ -488,11 +484,7 @@ switch ( $wp_list_table->current_action() ) {
 				echo '<li>' . sprintf( __( 'ID #%1$s: %2$s <strong>Sorry, you are not allowed to remove this user.</strong>' ), $id, esc_html( $user->user_login ) ) . "</li>\n";
 			} else {
 				/* translators: 1: User ID, 2: User login. */
-<<<<<<< HEAD
-				echo "<li><input type=\"hidden\" name=\"users[]\" value=\"{$id}\">" . sprintf( __( 'ID #%1$s: %2$s' ), $id, $user->user_login ) . "</li>\n";
-=======
-				echo "<li><input type=\"hidden\" name=\"users[]\" value=\"{$id}\" />" . sprintf( __( 'ID #%1$s: %2$s' ), $id, esc_html( $user->user_login ) ) . "</li>\n";
->>>>>>> 665a233f03 (Security: Backport the WordPress 7.1.4 security fixes to the 6.2 branch.)
+				echo "<li><input type=\"hidden\" name=\"users[]\" value=\"{$id}\">" . sprintf( __( 'ID #%1$s: %2$s' ), $id, esc_html( $user->user_login ) ) . "</li>\n";
 				$go_remove = true;
 			}
 		}

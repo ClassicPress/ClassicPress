@@ -487,17 +487,10 @@ class WP_Users_List_Table extends WP_List_Table {
 			);
 
 			if ( current_user_can( 'edit_user', $user_object->ID ) ) {
-<<<<<<< HEAD
-				$edit            = "<strong><a href=\"{$edit_link}\">{$user_object->user_login}</a>{$super_admin}</strong><br>";
+				$edit            = '<strong><a href="' . $edit_link . '">' . esc_html( $user_object->user_login ) . "</a>{$super_admin}</strong><br>";
 				$actions['edit'] = '<a href="' . $edit_link . '">' . __( 'Edit' ) . '</a>';
 			} else {
-				$edit = "<strong>{$user_object->user_login}{$super_admin}</strong><br>";
-=======
-				$edit            = '<strong><a href="' . $edit_link . '">' . esc_html( $user_object->user_login ) . "</a>{$super_admin}</strong><br />";
-				$actions['edit'] = '<a href="' . $edit_link . '">' . __( 'Edit' ) . '</a>';
-			} else {
-				$edit = '<strong>' . esc_html( $user_object->user_login ) . "{$super_admin}</strong><br />";
->>>>>>> 665a233f03 (Security: Backport the WordPress 7.1.4 security fixes to the 6.2 branch.)
+				$edit = '<strong>' . esc_html( $user_object->user_login ) . "{$super_admin}</strong><br>";
 			}
 
 			if ( ! is_multisite()

@@ -236,12 +236,7 @@ function wp_admin_bar_my_account_item( $wp_admin_bar ) {
 	}
 
 	$avatar       = get_avatar( $user_id, 26 );
-<<<<<<< HEAD
-	$display_name = '<span class="display-name">' . $current_user->display_name . '</span>';
-=======
-	/* translators: %s: Current user's display name. */
-	$howdy = sprintf( __( 'Howdy, %s' ), '<span class="display-name">' . esc_html( $current_user->display_name ) . '</span>' );
->>>>>>> 665a233f03 (Security: Backport the WordPress 7.1.4 security fixes to the 6.2 branch.)
+	$display_name = '<span class="display-name">' . esc_html( $current_user->display_name ) . '</span>';
 	$class        = empty( $avatar ) ? '' : 'with-avatar';
 
 	$wp_admin_bar->add_node(
