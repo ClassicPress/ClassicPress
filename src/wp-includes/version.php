@@ -39,7 +39,11 @@ $cp_version = '2.7.4+dev';
  *
  * @global string $wp_version
  */
+<<<<<<< HEAD
 $wp_version = '6.2.14';
+=======
+$wp_version = '6.2.15-src';
+>>>>>>> a45b2c46c5 (WordPress 6.2.15.)
 
 /**
  * Holds the WordPress DB revision, increments when changes are made to the WordPress DB schema.
