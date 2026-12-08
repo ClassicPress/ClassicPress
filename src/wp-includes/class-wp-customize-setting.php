@@ -611,30 +611,30 @@ class WP_Customize_Setting {
 		 */
 		try {
 			$this->is_saving = true;
-		$value = $this->post_value();
+			$value           = $this->post_value();
 			$this->is_saving = false;
 
-		if ( ! $this->check_capabilities() || ! isset( $value ) ) {
+			if ( ! $this->check_capabilities() || ! isset( $value ) ) {
 				$this->end_saving();
-			return false;
-		}
+				return false;
+			}
 
 			/** @var string $id_base */
-		$id_base = $this->id_data['base'];
+			$id_base = $this->id_data['base'];
 
-		/**
-		 * Fires when the WP_Customize_Setting::save() method is called.
-		 *
-		 * The dynamic portion of the hook name, `$id_base` refers to
-		 * the base slug of the setting name.
-		 *
-		 * @since 3.4.0
-		 *
-		 * @param WP_Customize_Setting $setting WP_Customize_Setting instance.
-		 */
-		do_action( "customize_save_{$id_base}", $this );
+			/**
+			 * Fires when the WP_Customize_Setting::save() method is called.
+			 *
+			 * The dynamic portion of the hook name, `$id_base` refers to
+			 * the base slug of the setting name.
+			 *
+			 * @since 3.4.0
+			 *
+			 * @param WP_Customize_Setting $setting WP_Customize_Setting instance.
+			 */
+			do_action( "customize_save_{$id_base}", $this );
 
-		$this->update( $value );
+			$this->update( $value );
 		} catch ( Exception $e ) {
 			$this->end_saving();
 			throw $e;
