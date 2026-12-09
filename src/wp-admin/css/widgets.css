@@ -1303,13 +1303,19 @@ ul.CodeMirror-hints {
 .imgedit-wrap > div:not( .hidden ) {
 	display: flex;
 }
+#image-modal-content .imgedit-wrap {
+	padding-top: 0;
+}
 #image-modal-content .column-settings,
-.imgedit-panel-content {
+#image-modal-content .imgedit-panel-content {
 	width: 55%;
 	overflow: auto;
 	padding: 1em 2em 1em;
 	background: #f6f7f7;
 	border-right: 1px solid #dcdcde;
+}
+#image-modal-content .imgedit-panel-content {
+	background: none;
 }
 #image-modal-content .advanced-section {
 	margin-left: -1em;
@@ -1328,12 +1334,42 @@ ul.CodeMirror-hints {
 	padding-bottom: 1.5em;
 }
 #image-modal-content .column-image,
-.imgedit-settings {
+#image-modal-content .imgedit-settings {
 	width: 45%;
 	padding: 1.5em;
 }
-.imgedit-settings > div {
-	max-width: 200px;
+#image-modal-content .imgedit-settings {
+	background: #f6f7f7;
+	color: #646970;
+}
+#image-modal-content .imgedit-settings .imgedit-group {
+	background: none;
+    border: none;
+    border-bottom: 1px solid #dcdcde;
+    box-shadow: none;
+    margin: 0 0 1em;
+    padding: 0 0 1em;
+    position: relative;
+}
+#image-modal-content .imgedit-settings .imgedit-group:last-of-type {
+	border: 0;
+	margin: 0;
+	padding: 0;
+}
+#image-modal-content .imgedit-menu button {
+	margin: 0 0.5em 0.5em 0;
+}
+#image-modal-content .imgedit-help-toggle {
+	border: 1px solid transparent;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	color: #2271b1;
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+	box-sizing: content-box;
+	box-shadow: none;
 }
 #image-modal-content .column-settings textarea,
 #image-modal-content .column-settings input:not( #image-details-link-target ) {
@@ -1510,14 +1546,17 @@ ul.CodeMirror-hints {
 	.widget-modal-footer-selection-view {
 		display: none;
 	}
-
-	#image-modal-content .media-embed {
+	
+	#image-modal-content .media-embed,
+	#image-modal-content .imgedit-wrap > div	{
 		flex-direction: column;
 		gap: 1em;
 	}
 
 	#image-modal-content .media-embed .column-settings,
-	#image-modal-content .media-embed .column-image {
+	#image-modal-content .media-embed .column-image,
+	#image-modal-content .imgedit-panel-content,
+	#image-modal-content .imgedit-settings {
 		width: 100%;
 		border: 0;
 		box-sizing: border-box;
