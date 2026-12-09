@@ -1138,6 +1138,8 @@ ul.CodeMirror-hints {
 }
 .widget-modal-attachment-info .thumbnail img,
 #media-widget-modal .image img {
+	width: auto;
+	height: auto;
 	max-width: 100%;
 	max-height: 500px;
 	margin: auto;
@@ -1392,6 +1394,9 @@ ul.CodeMirror-hints {
 	font-size: 13px;
 	vertical-align: inherit;
 }
+#image-modal-content .actions {
+	margin: 1em 0;
+}
 
 /* =Media Queries
 -------------------------------------------------------------- */
@@ -1455,6 +1460,7 @@ ul.CodeMirror-hints {
 	#image-modal-content .column-settings .setting {
 		justify-content: space-between;
 		flex-direction: column;
+		gap: 0.5em;
 	}
 
 	.widget-modal-descriptions textarea,
@@ -1497,19 +1503,24 @@ ul.CodeMirror-hints {
 		margin: 0.25rem 0.25rem 0.25rem 0;
 	}
 
-	#widget-modal input,
-	#widget-modal select,
-	#widget-modal button {
+	#widget-modal .button {
 		min-height: 40px;
-	}
-
-	#widget-modal button.check,
-	#widget-modal button.clear-selection	{
-		min-height: auto;
 	}
 
 	.widget-modal-footer-selection-view {
 		display: none;
+	}
+
+	#image-modal-content .media-embed {
+		flex-direction: column;
+		gap: 1em;
+	}
+
+	#image-modal-content .media-embed .column-settings,
+	#image-modal-content .media-embed .column-image {
+		width: 100%;
+		border: 0;
+		box-sizing: border-box;
 	}
 }
 
