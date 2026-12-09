@@ -3589,7 +3589,7 @@ function wp_ajax_quick_edit_attachment() {
 		}
 	}
 
-	// Update taxonomies and meta.	
+	// Update taxonomies and meta.
 	foreach ( $taxonomy_updates as $taxonomy_name => $update ) {
 		$term_ids = array_map( 'absint', $update['ids'] );
 
@@ -4374,18 +4374,18 @@ function wp_ajax_query_themes() {
 
 		// Build HTML response
 		$theme_item = '<li id="' . esc_attr( $theme->slug ) . '" .
-			class="theme' . esc_attr( $active ) . '" . 
-			data-id="' . esc_attr( $theme->slug ) . '" . 
-			data-install-nonce="' . esc_url( $theme->install_url ) . '" . 
-			data-activate-nonce="' . esc_url( $theme->activate_url ) . '" . 
-			data-customize="' . esc_url( $theme->customize_url ) . '" . 
-			data-home="' . esc_url( $theme->homepage ) . '" . 
-			data-description="' . esc_attr( $theme->description ) . '" . 
-			data-tags="' . esc_attr( implode( ',', $theme->tags ) ) . '" . 
-			data-ratings="' . esc_attr( $theme->stars ) . '" . 
-			data-num-ratings="' . esc_attr( $theme->num_ratings ) . '" . 
-			data-version="' . esc_attr( $theme->version ) . '" . 
-			data-compatible-wp="' . absint( $theme->compatible_wp ) . '" . 
+			class="theme' . esc_attr( $active ) . '" .
+			data-id="' . esc_attr( $theme->slug ) . '" .
+			data-install-nonce="' . esc_url( $theme->install_url ) . '" .
+			data-activate-nonce="' . esc_url( $theme->activate_url ) . '" .
+			data-customize="' . esc_url( $theme->customize_url ) . '" .
+			data-home="' . esc_url( $theme->homepage ) . '" .
+			data-description="' . esc_attr( $theme->description ) . '" .
+			data-tags="' . esc_attr( implode( ',', $theme->tags ) ) . '" .
+			data-ratings="' . esc_attr( $theme->stars ) . '" .
+			data-num-ratings="' . esc_attr( $theme->num_ratings ) . '" .
+			data-version="' . esc_attr( $theme->version ) . '" .
+			data-compatible-wp="' . absint( $theme->compatible_wp ) . '" .
 			data-compatible-php="' . absint( $theme->compatible_php ) . '" .
 		>';
 
