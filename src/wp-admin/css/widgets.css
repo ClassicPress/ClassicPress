@@ -1553,8 +1553,8 @@ ul.CodeMirror-hints {
 		gap: 1em;
 	}
 
-	#image-modal-content .media-embed .column-settings,
-	#image-modal-content .media-embed .column-image,
+	#image-modal-content .column-settings,
+	#image-modal-content .column-image,
 	#image-modal-content .imgedit-panel-content,
 	#image-modal-content .imgedit-settings {
 		width: 100%;
