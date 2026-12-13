@@ -1327,7 +1327,10 @@ ul.CodeMirror-hints {
 #image-modal-content .column-settings .setting {
 	display: flex;
 	justify-content: flex-end;
-	margin-bottom: 1em;
+	margin: 0 0 1em;
+}
+#image-modal-content .column-settings .custom-size {
+	margin: 0 0 1em;
 }
 #image-modal-content .setting.caption {
 	padding-bottom: 1.5em;
