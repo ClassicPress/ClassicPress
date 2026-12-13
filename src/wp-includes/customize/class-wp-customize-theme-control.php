@@ -89,7 +89,7 @@ class WP_Customize_Theme_Control extends WP_Customize_Control {
 					?>
 
 					<div class="theme-screenshot">
-						<img src="<?php echo esc_url( $theme['screenshot'][0] ); ?>" alt="" data-src="<?php echo esc_attr( $theme['screenshot'][0] . '?ver=' . $theme['version'] ); ?>">
+						<img data-src="<?php echo esc_url( $theme['screenshot'][0] . '?ver=' . $theme['version'] ); ?>" alt="">
 					</div>
 
 					<?php
@@ -186,9 +186,8 @@ class WP_Customize_Theme_Control extends WP_Customize_Control {
 					?>
 
 					<div class="theme-screenshot">
-						<img src="<?php echo esc_url( $theme['screenshot'][0] ); ?>"
+						<img data-src="<?php echo esc_url( $theme['screenshot'][0] . '?ver=' . $theme['version'] ); ?>"
 							alt="<?php printf( __( 'Screenshot of theme: %s' ), $theme['name'] ); ?>"
-							data-src="<?php echo esc_attr( $theme['screenshot'][0] . '?ver=' . $theme['version'] ); ?>"
 						>
 					</div>
 
