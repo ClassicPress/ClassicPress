@@ -856,7 +856,7 @@ ul.CodeMirror-hints {
 	padding: 0;
 }
 #widget-modal .uploader-inline {
-	width: 100%;
+	flex-grow: 1;
 	padding: 4em 0;
 	margin: 2em 1em 2em 0;
 	border: 4px dashed #c3c4c7;
@@ -890,8 +890,7 @@ ul.CodeMirror-hints {
 	min-height: 100%;
 }
 .widget-modal-left-sidebar {
-	width: 200px;
-	min-width: 200px;
+	flex: 0 0 200px;
 	background: #f6f7f7;
 	border-right: 1px solid #c3c4c7;
 	-webkit-user-select: none;
@@ -941,7 +940,7 @@ ul.CodeMirror-hints {
 .widget-modal-headings {
 	display: flex;
 	justify-content: space-between;
-	padding: 1em 1em 0;
+	padding: 0 1em;
 }
 .widget-modal-title {
 	margin-top: 1em;
@@ -1109,21 +1108,21 @@ ul.CodeMirror-hints {
 	content: "\2014";
 }
 .widget-modal-right-sidebar {
-	margin-top: -1em;
+	flex: 0 0 280px;
 	padding: 1em;
 	background: #f6f7f7;
 	color: #646970;
 	border-left: 1px solid #c3c4c7;
-	width: 267px;
-	min-width: 267px;
 	-webkit-user-select: none;
 	-moz-user-select: none;
 	user-select: none;
 	overflow: auto;
 }
-.widget-modal-gallery-settings .setting,
 .widget-modal-right-sidebar h3 {
-	margin-bottom: 0.5em;
+	margin: 0 0 1em;
+}
+.widget-modal-gallery-settings .setting {
+	margin-bottom: 1em;
 }
 .widget-modal-attachment-info {
 	padding-bottom: 1em;
@@ -1166,8 +1165,7 @@ ul.CodeMirror-hints {
 	color: #008a20;
 }
 .widget-modal-descriptions .setting,
-.widget-modal-display-settings .setting,
-#image-modal-content .column-settings .setting {
+.widget-modal-display-settings .setting {
 	display: flex;
 	justify-content: flex-end;
 	margin-bottom: 1em;
@@ -1306,22 +1304,18 @@ ul.CodeMirror-hints {
 #image-modal-content .imgedit-wrap {
 	padding-top: 0;
 }
-#image-modal-content .column-settings,
-#image-modal-content .imgedit-panel-content {
+#image-modal-content .column-settings {
 	width: 55%;
 	overflow: auto;
 	padding: 1em 2em 1em;
 	background: #f6f7f7;
+	color: #646970;
 	border-right: 1px solid #dcdcde;
 }
 #image-modal-content .imgedit-panel-content {
-	background: none;
-}
-#image-modal-content .advanced-section {
-	margin-left: -1em;
-}
-#image-modal-content .advanced-section summary h3 {
-	border-top: none;
+	flex-grow: 1;
+	padding: 1em 2em 1em;
+	border-right: 1px solid #dcdcde;
 }
 #image-modal-content .setting.caption,
 #image-modal-content .column-settings fieldset {
@@ -1330,15 +1324,21 @@ ul.CodeMirror-hints {
 	margin-bottom: 1em;
 	border-bottom: 1px solid #dcdcde;
 }
+#image-modal-content .column-settings .setting {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 1em;
+}
 #image-modal-content .setting.caption {
 	padding-bottom: 1.5em;
 }
-#image-modal-content .column-image,
-#image-modal-content .imgedit-settings {
+#image-modal-content .column-image {
 	width: 45%;
 	padding: 1.5em;
 }
 #image-modal-content .imgedit-settings {
+	flex: 0 0 280px;
+	padding: 1.5em;
 	background: #f6f7f7;
 	color: #646970;
 }
@@ -1374,8 +1374,19 @@ ul.CodeMirror-hints {
 #image-modal-content .column-settings textarea,
 #image-modal-content .column-settings input:not( #image-details-link-target ) {
 	width: 70%;
-	max-width: 70%;
+	max-width: none;
 	margin-left: 1em;
+}
+#image-modal-content .custom-size-setting input {
+	width: 115px !important;
+	margin-left: 0 !important;
+}
+#image-modal-content .column-settings .setting.link-to #link-to-url {
+	margin-top: 1em;
+}
+#image-modal-content .column-settings .setting.link-to #image-details-link-to-custom {
+	width: 68%;
+	margin-left: 0;
 }
 #image-modal-content .column-settings .setting.size,
 #image-modal-content .column-settings .setting.link-to,
@@ -1387,32 +1398,27 @@ ul.CodeMirror-hints {
 #image-modal-content .column-settings .setting.link-to label,
 #image-modal-content .column-settings .setting.link-to-url label,
 #image-modal-content .column-settings .custom-size-setting label {
-	width: 30%;
+	width: 29%;
 	display: inline-block;
 	text-align: right;
 	padding-right: 0.5em;
-	margin-left: -0.75em;
 }
 #image-modal-content .advanced-section summary {
 	margin-bottom: 1em;
+	padding-left: 0;
 }
-#image-modal-content .advanced-settings {
-	padding-left: 1em;
+#image-modal-content .advanced-section summary::marker {
+	color: #1d2327;
 }
-#alt-text-description {
-	margin: -0.5em 0 1em 30%;
-}
+#alt-text-description,
+#image-size-desc,
 #image-details-link-target,
 .sep {
-	margin-left: 30%;
+	margin-left: 32%;
 }
-#image-modal-content .custom-size-setting input {
-	width: 115px !important;
-	margin-left: 0 !important;
-}
-#image-modal-content .column-settings .setting.link-to #image-details-link-to-custom {
-	max-width: 69%;
-	margin: 0.5em 0 0;
+#alt-text-description {
+	margin-top: -0.5em;
+	margin-bottom: 1em;
 }
 #edit-original {
 	margin-top: 1em;
@@ -1438,13 +1444,11 @@ ul.CodeMirror-hints {
 -------------------------------------------------------------- */
 @media only screen and (max-width: 1200px) {
 	.widget-modal-left-sidebar {
-		width: 140px;
-		min-width: 140px;
+		flex: 0 0 140px;
 	}
 
 	.widget-modal-right-sidebar {
-		width: 220px;
-		min-width: 220px;
+		flex: 0 0 220px;
 	}
 
 	.widget-modal-attachment-info .mejs-container,
@@ -1467,23 +1471,20 @@ ul.CodeMirror-hints {
 		flex-direction: column;
 	}
 
-	#widget-modal .uploader-inline {
-		width: calc(100% - 1em);
-	}
-
 	.media-library-grid {
 		width: 100%;
 	}
 
 	.widget-modal-right-sidebar {
+		flex: none;
 		width: calc(100% - 1px);
-		min-width: auto;
 		margin: 0;
 		padding: 0;
 	}
 
 	.widget-modal-right-sidebar-info,
-	.widget-modal-gallery-settings {
+	.widget-modal-gallery-settings,
+	.playlist-settings {
 		padding: 1em;
 	}
 
@@ -1492,8 +1493,8 @@ ul.CodeMirror-hints {
 	}
 
 	.widget-modal-descriptions .setting,
-	.widget-modal-display-settings .setting,
-	#image-modal-content .column-settings .setting {
+	.widget-modal-display-settings .setting {
+		display: flex;
 		justify-content: space-between;
 		flex-direction: column;
 		gap: 0.5em;
@@ -1505,22 +1506,46 @@ ul.CodeMirror-hints {
 	.widget-modal-display-settings input,
 	.widget-modal-display-settings select {
 		width: 98%;
-		font-size: 13px;
 	}
 
-	#alt-text-description {
+	#image-modal-content .column-settings textarea,
+	#image-modal-content .column-settings input:not( #image-details-link-target ) {
+		width: 98%;
 		margin-left: 0;
 	}
 
-	#widget-modal button.widget-modal-close {
-		max-height: 46px;
+	#image-modal-content .column-settings .setting.link-to #image-details-link-to-custom {
+		width: 98%;
+	}
+
+	#image-modal-content .column-settings .setting {
+		justify-content: space-between;
+		flex-direction: column;
+		gap: 0.5em;
+	}
+
+	#image-modal-content .column-settings .setting.size label,
+	#image-modal-content .column-settings .setting.link-to label,
+	#image-modal-content .column-settings .setting.link-to-url label,
+	#image-modal-content .column-settings .custom-size-setting label {
+		width: auto;
+		display: block;
+		text-align: left;
+		padding-right: 0;
+		margin-left: 0;
+	}
+
+	#alt-text-description,
+	#image-size-desc,
+	#image-details-link-target,
+	.sep {
+		margin-left: 0;
 	}
 }
 
 @media screen and (max-width: 782px) {
 	.widget-modal-left-sidebar {
-		width: 100px;
-		min-width: 100px;
+		flex: 0 0 100px;
 	}
 
 	.widget-modal-header-buttons {
@@ -1557,6 +1582,7 @@ ul.CodeMirror-hints {
 	#image-modal-content .column-image,
 	#image-modal-content .imgedit-panel-content,
 	#image-modal-content .imgedit-settings {
+		flex: none;
 		width: 100%;
 		border: 0;
 		box-sizing: border-box;
