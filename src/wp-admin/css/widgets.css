@@ -1401,10 +1401,10 @@ ul.CodeMirror-hints {
 #image-modal-content .column-settings .setting.link-to label,
 #image-modal-content .column-settings .setting.link-to-url label,
 #image-modal-content .column-settings .custom-size-setting label {
-	width: 29%;
+	width: 28%;
 	display: inline-block;
 	text-align: right;
-	padding-right: 0.5em;
+	padding-right: 1em;
 }
 #image-modal-content .advanced-section summary {
 	margin-bottom: 1em;
