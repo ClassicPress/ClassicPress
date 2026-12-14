@@ -954,6 +954,10 @@ final class WP_Screen {
 
 			<?php
 			if ( ! $this->get_help_tabs() && ! $this->show_screen_options() ) {
+				if ( $help_sidebar ) {
+					// Close #screen-meta-container, which is opened when there is a help sidebar.
+					echo '</div>';
+				}
 				return;
 			}
 			?>
