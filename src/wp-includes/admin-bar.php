@@ -236,7 +236,7 @@ function wp_admin_bar_my_account_item( $wp_admin_bar ) {
 	}
 
 	$avatar       = get_avatar( $user_id, 26 );
-	$display_name = '<span class="display-name">' . $current_user->display_name . '</span>';
+	$display_name = '<span class="display-name">' . esc_html( $current_user->display_name ) . '</span>';
 	$class        = empty( $avatar ) ? '' : 'with-avatar';
 
 	$wp_admin_bar->add_node(
@@ -283,10 +283,10 @@ function wp_admin_bar_my_account_menu( $wp_admin_bar ) {
 	);
 
 	$user_info  = get_avatar( $user_id, 64 );
-	$user_info .= "<span class='display-name'>{$current_user->display_name}</span>";
+	$user_info .= "<span class='display-name'>" . esc_html( $current_user->display_name ) . '</span>';
 
 	if ( $current_user->display_name !== $current_user->user_login ) {
-		$user_info .= "<span class='username'>{$current_user->user_login}</span>";
+		$user_info .= "<span class='username'>" . esc_html( $current_user->user_login ) . '</span>';
 	}
 
 	$wp_admin_bar->add_node(

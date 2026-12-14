@@ -1695,7 +1695,7 @@ function wp_ajax_add_user( $action ) {
 				'show-link' => sprintf(
 					/* translators: %s: The new user. */
 					__( 'User %s added' ),
-					'<a href="#user-' . $user_id . '">' . $user_object->user_login . '</a>'
+					'<a href="#user-' . $user_id . '">' . esc_html( $user_object->user_login ) . '</a>'
 				),
 				'role'      => $role,
 			),
@@ -3358,12 +3358,145 @@ function wp_ajax_save_attachment_order() {
 }
 
 /**
+ * Validate and prepare attachment Quick Edit taxonomy changes.
+ *
+ * An omitted taxonomy field leaves its relationships unchanged.
+ * A submitted empty field removes its existing relationships.
+ *
+ * @param int $attachment_id Attachment ID.
+ * @return array|WP_Error Prepared taxonomy updates or an error.
+ */
+function cp_prepare_quick_edit_attachment_terms( $attachment_id ) {
+	$updates = array();
+
+	foreach ( array( 'media_category', 'media_post_tag' ) as $taxonomy_name ) {
+		// Do not change relationships for a field that was not submitted.
+		if ( ! isset( $_POST[ $taxonomy_name ] ) ) {
+			continue;
+		}
+
+		$taxonomy = get_taxonomy( $taxonomy_name );
+
+		// Confirm that the taxonomy exists and applies to attachments.
+		if ( ! $taxonomy || ! is_object_in_taxonomy( 'attachment', $taxonomy_name ) ) {
+			return new WP_Error( 'invalid_taxonomy' );
+		}
+
+		// Check the taxonomy's configured assignment capability.
+		if ( ! current_user_can( $taxonomy->cap->assign_terms ) ) {
+			return new WP_Error( 'cannot_assign_terms' );
+		}
+
+		$current_ids = wp_get_object_terms( $attachment_id, $taxonomy_name, array( 'fields' => 'ids' ) );
+
+		if ( is_wp_error( $current_ids ) ) {
+			return $current_ids;
+		}
+
+		$current_ids = array_map( 'absint', $current_ids );
+		$new_ids     = array();
+		$new_names   = array();
+
+		if ( 'media_category' === $taxonomy_name ) {
+			$submitted = wp_unslash( $_POST[ $taxonomy_name ] );
+
+			// Accept an empty field or an array of category IDs.
+			if ( '' === $submitted ) {
+				$submitted = array();
+			}
+
+			if ( ! is_array( $submitted ) ) {
+				return new WP_Error( 'invalid_media_categories' );
+			}
+
+			foreach ( $submitted as $value ) {
+				// Reject names, nested arrays, and malformed IDs.
+				if ( ! is_scalar( $value ) || ! ctype_digit( (string) $value ) ) {
+					return new WP_Error( 'invalid_media_category' );
+				}
+
+				$term_id = (int) $value;
+
+				// Allow a hidden checklist input with value="0".
+				if ( 0 === $term_id ) {
+					continue;
+				}
+
+				// Categories must already exist in this taxonomy.
+				$term = get_term( $term_id, $taxonomy_name );
+
+				if ( ! $term || is_wp_error( $term ) ) {
+					return new WP_Error( 'invalid_media_category' );
+				}
+
+				$new_ids[] = $term_id;
+			}
+		} else {
+			if ( ! is_string( $_POST[ $taxonomy_name ] ) ) {
+				return new WP_Error( 'invalid_media_tags' );
+			}
+
+			$names = explode( ',', sanitize_text_field( wp_unslash( $_POST[ $taxonomy_name ] ) ) );
+
+			foreach ( $names as $name ) {
+				$name = trim( $name );
+
+				// Preserve the valid tag name "0".
+				if ( '' === $name ) {
+					continue;
+				}
+
+				$existing = term_exists( $name, $taxonomy_name );
+
+				if ( is_wp_error( $existing ) ) {
+					return $existing;
+				}
+
+				if ( $existing ) {
+					$new_ids[] = (int) $existing['term_id'];
+				} else {
+					// Require separate permission to create new media tags.
+					if ( ! current_user_can( $taxonomy->cap->edit_terms ) ) {
+						return new WP_Error( 'cannot_create_media_tags' );
+					}
+
+					$new_names[] = $name;
+				}
+			}
+		}
+
+		$new_ids = array_values( array_unique( $new_ids ) );
+		$new_names = array_values( array_unique( $new_names ) );
+
+		/*
+		 * Check submitted assignments and relationships being removed.
+		 * Replacing the term list must not bypass term-specific permissions.
+		 */
+		$removed_ids = array_diff( $current_ids, $new_ids );
+		$check_ids = array_unique( array_merge( $new_ids, $removed_ids ) );
+
+		foreach ( $check_ids as $term_id ) {
+			if ( ! current_user_can( 'assign_term', (int) $term_id ) ) {
+				return new WP_Error( 'cannot_assign_term' );
+			}
+		}
+
+		$updates[ $taxonomy_name ] = array(
+			'ids'   => $new_ids,
+			'names' => $new_names,
+		);
+	}
+
+	return $updates;
+}
+
+/**
  * Ajax handler for updating attachment values and attributes.
  *
  * @since CP-2.2.0
  */
 function wp_ajax_quick_edit_attachment() {
-	if ( ! isset( $_POST['id'] ) || 'attachment' !== $_POST['post_type'] ) {
+	if ( ! isset( $_POST['id'], $_POST['post_type'] ) || 'attachment' !== $_POST['post_type'] ) {
 		wp_send_json_error();
 	}
 
@@ -3373,94 +3506,152 @@ function wp_ajax_quick_edit_attachment() {
 	}
 
 	check_ajax_referer( 'quickeditattachment', '_inline_edit_attachment' );
-
-	if ( ! current_user_can( 'edit_post', $id ) ) {
-		wp_send_json_error();
-	}
-
 	$attachment = get_post( $id );
 
-	if ( 'attachment' !== $attachment->post_type ) {
+	// Validate the attachment before accessing its properties.
+	if ( ! $attachment || 'attachment' !== $attachment->post_type || ! current_user_can( 'edit_post', $id ) ) {
 		wp_send_json_error();
 	}
+
+	// Validate all taxonomy permissions before making any updates.
+	$taxonomy_updates = cp_prepare_quick_edit_attachment_terms( $id );
+
+	if ( is_wp_error( $taxonomy_updates ) ) {
+		wp_send_json_error();
+	}
+
+	// Include only submitted fields in the attachment update.
+	$attachment_data = array(
+		'ID' => $id,
+	);
 
 	if ( isset( $_POST['post_title'] ) ) {
 		$post_title = sanitize_text_field( wp_unslash( $_POST['post_title'] ) );
+
+		$attachment_data['post_title'] = $post_title;
+		$attachment_data['post_name']  = sanitize_title( $post_title );
 	}
 
 	if ( isset( $_POST['post_excerpt'] ) ) {
-		$post_excerpt = wp_kses_post( wp_unslash( $_POST['post_excerpt'] ) );
+		$attachment_data['post_excerpt'] = wp_kses_post( wp_unslash( $_POST['post_excerpt'] ) );
 	}
 
 	if ( isset( $_POST['post_content'] ) ) {
-		$post_content = wp_kses_post( wp_unslash( $_POST['post_content'] ) );
+		$attachment_data['post_content'] = wp_kses_post( wp_unslash( $_POST['post_content'] ) );
 	}
 
 	if ( isset( $_POST['post_author'] ) && is_numeric( wp_unslash( $_POST['post_author'] ) ) ) {
 		$post_author = absint( wp_unslash( $_POST['post_author'] ) );
 		$author = get_user_by( 'id', $post_author );
+
+		if ( ! $author ) {
+			wp_send_json_error();
+		}
+
+		// Check permission before changing the attachment's author.
+		if ( $post_author !== absint( $attachment->post_author ) ) {
+			$post_type_object = get_post_type_object( 'attachment' );
+
+			if ( ! current_user_can( $post_type_object->cap->edit_others_posts ) ) {
+				wp_send_json_error();
+			}
+		}
+
+		$attachment_data['post_author'] = $post_author;
 	}
 
 	if ( isset( $_POST['aa'] ) && isset( $_POST['mm'] ) && isset( $_POST['jj'] ) ) {
-		$year  = str_pad( absint( $_POST['aa'] ), 4, '0', STR_PAD_RIGHT );
-		$month = str_pad( absint( $_POST['mm'] ), 2, '0', STR_PAD_LEFT );
-		$day   = str_pad( absint( $_POST['jj'] ), 2, '0', STR_PAD_LEFT );
-		$date  = $year . '/' . $month . '/' . $day;
+		$year  = absint( $_POST['aa'] );
+		$month = absint( $_POST['mm'] );
+		$day   = absint( $_POST['jj'] );
 
-		$current_date  = get_the_date( 'date_format', $attachment );
-		$exploded_date = explode( ' ', $current_date );
-		$new_date      = $year . '-' . $month . '-' . $day;
-		if ( $new_date !== $exploded_date[3] . '-' . $exploded_date[2] . '-' . $exploded_date[1] ) {
+		if ( $year > 9999 || ! checkdate( $month, $day, $year ) ) {
+			wp_send_json_error();
+		}
+
+		$new_date = sprintf( '%04d-%02d-%02d', $year, $month, $day );
+
+		// Compare against the stored date, not a formatted display date.
+		if ( $new_date !== substr( $attachment->post_date, 0, 10 ) ) {
 			$post_date = $new_date . ' 00:00:00';
+
+			$attachment_data['post_date']     = $post_date;
+			$attachment_data['post_date_gmt'] = get_gmt_from_date( $post_date );
 		}
 	}
 
 	// Update attachment array.
-	$attachment_data = array(
-		'ID'           => $id,
-		'post_author'  => $post_author,
-		'post_date'    => $post_date,
-		'post_content' => $post_content,
-		'post_title'   => $post_title,
-		'post_excerpt' => $post_excerpt,
-		'post_type'    => 'attachment',
-		'post_name'    => strtolower( $post_title ),
-	);
-	wp_update_post( $attachment_data, true );
+	if ( count( $attachment_data ) > 1 ) {
+		$result = wp_update_post( wp_slash( $attachment_data ), true );
 
-	// Update taxonomies and meta.
-	if ( empty( $_POST['media_category'] ) ) {
-		wp_set_object_terms( $id, array(), 'media_category' );
-	} else {
-		$media_cat_ids = wp_set_object_terms( $id, $_POST['media_category'], 'media_category' );
+		if ( is_wp_error( $result ) || ! $result ) {
+			wp_send_json_error();
+		}
 	}
 
-	if ( empty( $_POST['media_post_tag'] ) ) {
-		wp_set_object_terms( $id, array(), 'media_post_tag' );
-	} else {
-		$media_post_tags = explode( ',', sanitize_text_field( $_POST['media_post_tag'] ) );
-		wp_set_object_terms( $id, $media_post_tags, 'media_post_tag' );
+	// Update taxonomies and meta.
+	foreach ( $taxonomy_updates as $taxonomy_name => $update ) {
+		$term_ids = array_map( 'absint', $update['ids'] );
+
+		foreach ( $update['names'] as $name ) {
+			// Create new tags explicitly after the helper's permission checks.
+			$created = wp_insert_term( $name, $taxonomy_name );
+
+			if ( is_wp_error( $created ) ) {
+				// Another request may have created the same term.
+				if ( 'term_exists' !== $created->get_error_code() ) {
+					wp_send_json_error();
+				}
+
+				$term_id = absint( $created->get_error_data( 'term_exists' ) );
+			} else {
+				$term_id = absint( $created['term_id'] );
+			}
+
+			// Check assignment permission now that the term has an ID.
+			if ( ! current_user_can( 'assign_term', $term_id ) ) {
+				wp_send_json_error();
+			}
+
+			$term_ids[] = $term_id;
+		}
+
+		$result = wp_set_object_terms( $id, array_values( array_unique( $term_ids ) ), $taxonomy_name );
+
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error();
+		}
 	}
 
 	if ( isset( $_POST['alt'] ) ) {
-		$alt = wp_unslash( $_POST['alt'] );
+		$alt = wp_strip_all_tags( wp_unslash( $_POST['alt'] ), true );
 		if ( get_post_meta( $id, '_wp_attachment_image_alt', true ) !== $alt ) {
-			$alt = wp_strip_all_tags( $alt, true );
 			update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( $alt ) );
 		}
 	}
 
-	// Prepare HTML for sending back to JavaScript handler. First include nonce.
-	$nonce = wp_create_nonce( 'attachment-nonce' );
+	// Refresh the attachment and display values after saving.
+	$attachment   = get_post( $id );
+	$post_title   = $attachment->post_title;
+	$post_excerpt = $attachment->post_excerpt;
+	$post_content = $attachment->post_content;
+	$post_author  = absint( $attachment->post_author );
+	$author       = get_user_by( 'id', $post_author );
+	$alt          = get_post_meta( $id, '_wp_attachment_image_alt', true );
+	$date         = get_the_date( get_option( 'date_format' ), $attachment );
 
+	// Prepare HTML for sending back to JavaScript handler.
 	// Include functions to identify where the media file is used or attached.
 	require_once ABSPATH . 'wp-admin/includes/class-wp-media-list-table.php';
+
 	$list_table   = new WP_Media_List_Table();
 	$thumbnails   = $list_table->column_thumbnail( $attachment );
 	$used_in      = $list_table->column_used_in( $attachment );
 	$media_cats   = $list_table->column_default( $attachment, 'taxonomy-media_category' );
 	$media_tags   = $list_table->column_default( $attachment, 'taxonomy-media_post_tag' );
+
 	list( $mime ) = explode( '/', $attachment->post_mime_type );
+
 	$thumb        = wp_get_attachment_image( $id, array( 60, 60 ), true, array( 'alt' => '' ) );
 	$class        = $thumb ? ' class="has-media-icon"' : '';
 	$media_icon   = $thumb ? '<span class="media-icon ' . sanitize_html_class( $mime . '-icon' ) . '">' . $thumb . '</span>' : '';
@@ -3472,8 +3663,13 @@ function wp_ajax_quick_edit_attachment() {
 		$link_start = sprintf(
 			'<a href="%s" aria-label="%s">',
 			get_edit_post_link( $id ),
-			/* translators: %s: Attachment title. */
-			esc_attr( sprintf( __( '&#8220;%s&#8221; (Edit)' ), $post_title ) )
+			esc_attr(
+				sprintf(
+					/* translators: %s: Attachment title. */
+					__( '&#8220;%s&#8221; (Edit)' ),
+					$post_title
+				)
+			)
 		);
 		$link_end = '</a>';
 	}
@@ -3486,51 +3682,144 @@ function wp_ajax_quick_edit_attachment() {
 	$list_table->column_parent( $attachment );
 	$attached_to = ob_get_clean();
 
+	// Include the delete action only when permitted, and with its own nonce.
+	// get_delete_post_link() calls wp_nonce_url() internally.
+	// Setting third argument to true generates the permanent-delete URL
+	// with an _wpnonce parameter for the action 'delete-post_' . $id.
+	$delete_action = '';
+
+	if ( current_user_can( 'delete_post', $id ) ) {
+		$delete_action = sprintf(
+			'<span class="delete"><a href="%s" class="submitdelete aria-button-if-js" onclick="return showNotice.warn();" aria-label="%s" role="button">%s</a> | </span>',
+			esc_url( get_delete_post_link( $id, '', true ) ),
+			esc_attr(
+				sprintf(
+					/* translators: %s: Attachment title. */
+					__( 'Delete “%s” permanently' ),
+					$post_title
+				)
+			),
+			esc_html__( 'Delete Permanently' )
+		);
+	}
+
+	$author_html = '';
+
+	if ( $author ) {
+		$author_html = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url(
+				add_query_arg(
+					'author',
+					$post_author,
+					admin_url( 'upload.php' )
+				)
+			),
+			esc_html( $author->display_name )
+		);
+	}
+
 	$new_tr = '<th scope="row" class="check-column">
-		<label class="screen-reader-text" for="cb-select-' . $id . '">' . esc_html__( 'Select ' ) . esc_html( $post_title ) . '</label>
+		<label class="screen-reader-text" for="cb-select-' . $id . '">' .
+			esc_html(
+				sprintf(
+					/* translators: %s: Attachment title. */
+					__( 'Select %s' ),
+					$post_title
+				)
+			) .
+		'</label>
 		<input type="checkbox" name="media[]" id="cb-select-' . $id . '" value="' . $id . '">
 	</th>
-	<td class="title column-title has-row-actions column-primary" data-colname="' . esc_html__( 'File' ) . '">
-		<strong ' . $class . '>' . $link_start . $media_icon . esc_html( $post_title ) . $link_end . _media_states( $attachment ) . '</strong>
+	<td class="title column-title has-row-actions column-primary" data-colname="' . esc_attr__( 'File' ) . '">
+		<strong' . $class . '>' .
+			$link_start . $media_icon . esc_html( $post_title ) .
+			$link_end . _media_states( $attachment ) .
+		'</strong>
 
 		<p class="filename">
-			<span class="screen-reader-text">' . esc_html__( 'File name: ' ) . '</span>' . esc_html( wp_basename( $file ) ) . '
-		</p>
+			<span class="screen-reader-text">' . esc_html__( 'File name: ' ) . '</span>' .
+			esc_html( wp_basename( (string) $file ) ) .
+		'</p>
 
 		<div class="row-actions">
-			<span class="edit"><a href="' . esc_url( home_url( '/wp-admin/post.php?post=' . $id . '&amp;action=edit' ) ) . '" aria-label="Edit “' . esc_attr( $post_title ) . '”">' . esc_html__( 'Edit' ) . '</a> | </span>
+			<span class="edit"><a href="' . esc_url( get_edit_post_link( $id ) ) . '" aria-label="' .
+				esc_attr(
+					sprintf(
+						/* translators: %s: Attachment title. */
+						__( 'Edit “%s”' ),
+						$post_title
+					)
+				) .
+			'">' . esc_html__( 'Edit' ) . '</a> | </span>' .
 
-			<span class="delete"><a href="post.php?action=delete&amp;post=' . $id . '&amp;_wpnonce=' . esc_attr( $nonce ) . '" class="submitdelete aria-button-if-js" onclick="return showNotice.warn();" aria-label="' . esc_attr__( sprintf( 'Delete “%s” permanently', $post_title ) ) . '" role="button">' . esc_html__( 'Delete Permanently' ) . '</a> | </span>
+			$delete_action .
 
-			<span class="view"><a href="' . esc_url( wp_get_attachment_url( $id ) ) . '" aria-label="' . esc_attr__( sprintf( 'View “%s”', $post_title ) ) . '" rel="bookmark">' . esc_html__( 'View' ) . '</a> | </span>
+			'<span class="view"><a href="' . esc_url( $file_url ) . '" aria-label="' .
+				esc_attr(
+					sprintf(
+						/* translators: %s: Attachment title. */
+						__( 'View “%s”' ),
+						$post_title
+					)
+				) .
+			'" rel="bookmark">' . esc_html__( 'View' ) . '</a> | </span>
 
 			<span class="copy">
 				<span class="copy-to-clipboard-container">
-					<button type="button" class="button-link copy-attachment-url media-library" data-clipboard-text="' . esc_url( wp_get_attachment_url( $id ) ) . '" aria-label="' . esc_attr__( sprintf( 'Copy “%s” URL to clipboard', $post_title ) ) . '">' . esc_html__( 'Copy URL' ) . '</button>
+					<button type="button" class="button-link copy-attachment-url media-library" data-clipboard-text="' .
+						esc_url( $file_url ) . '" aria-label="' .
+						esc_attr(
+							sprintf(
+								/* translators: %s: Attachment title. */
+								__( 'Copy “%s” URL to clipboard' ),
+								$post_title
+							)
+						) .
+					'">' . esc_html__( 'Copy URL' ) . '</button>
 					<span class="success hidden" aria-hidden="true">' . esc_html__( 'Copied!' ) . '</span>
 				</span> |
 			</span>
 
-			<span class="download"><a href="' . esc_url( wp_get_attachment_url( $id ) ) . '" aria-label="' . esc_attr__( sprintf( 'Download “%s”', $post_title ) ) . '" download="">' . esc_html__( 'Download file' ) . '</a></span>
+			<span class="download"><a href="' . esc_url( $file_url ) . '" aria-label="' .
+				esc_attr(
+					sprintf(
+						/* translators: %s: Attachment title. */
+						__( 'Download “%s”' ),
+						$post_title
+					)
+				) .
+			'" download="">' . esc_html__( 'Download file' ) . '</a></span>
 		</div>
+
 		<button type="button" class="toggle-row">
 			<span class="screen-reader-text">' . esc_html__( 'Show more details' ) . '</span>
 		</button>
 	</td>
 
-	<td class="author column-author" data-colname="' . esc_attr__( 'Author' ) . '">
-		<a href="upload.php?author=' . $post_author . '">' . esc_html( $author->display_name ) . '</a>
-	</td>
+	<td class="author column-author" data-colname="' . esc_attr__( 'Author' ) . '">' .
+		$author_html .
+	'</td>
 
-	<td class="taxonomy-media_category column-taxonomy-media_category" data-colname="' . esc_attr__( 'Media Categories' ) . '">' . $media_cats . '</td>
+	<td class="taxonomy-media_category column-taxonomy-media_category" data-colname="' . esc_attr__( 'Media Categories' ) . '">' .
+		$media_cats .
+	'</td>
 
-	<td class="taxonomy-media_post_tag column-taxonomy-media_post_tag" data-colname="' . esc_attr__( 'Media Tags' ) . '">' . $media_tags . '</td>
+	<td class="taxonomy-media_post_tag column-taxonomy-media_post_tag" data-colname="' . esc_attr__( 'Media Tags' ) . '">' .
+		$media_tags .
+	'</td>
 
-	<td class="thumbnail column-thumbnail" data-colname="' . esc_attr__( 'Featured Image' ) . '">' . $thumbnails . '</td>
+	<td class="thumbnail column-thumbnail" data-colname="' . esc_attr__( 'Featured Image' ) . '">' .
+		$thumbnails .
+	'</td>
 
-	<td class="used_in column-used_in" data-colname="' . esc_attr__( 'Used In' ) . '">' . $used_in . '</td>
+	<td class="used_in column-used_in" data-colname="' . esc_attr__( 'Used In' ) . '">' .
+		$used_in .
+	'</td>
 
-	<td class="parent column-parent" data-colname="' . esc_attr__( 'Uploaded to' ) . '">' . $attached_to . '</td>
+	<td class="parent column-parent" data-colname="' . esc_attr__( 'Uploaded to' ) . '">' .
+		$attached_to .
+	'</td>
 
 	<td class="comments column-comments" data-colname="' . esc_attr__( 'Comments' ) . '">
 		<div class="post-com-count-wrapper">
@@ -3538,15 +3827,26 @@ function wp_ajax_quick_edit_attachment() {
 			<span class="screen-reader-text">' . esc_html__( 'No comments' ) . '</span>
 			<span class="post-com-count post-com-count-pending post-com-count-no-pending">
 				<span class="comment-count comment-count-no-pending" aria-hidden="true">0</span>
-				<span class="screen-reader-text">No comments</span>
+				<span class="screen-reader-text">' . esc_html__( 'No comments' ) . '</span>
 			</span>
 		</div>
 	</td>
 
-	<td class="alt column-alt" data-colname="' . esc_attr__( 'Alt Text' ) . '">' . esc_html( $alt ) . '</td>
-	<td class="caption column-caption" data-colname="' . esc_attr__( 'Caption' ) . '">' . esc_html( $post_excerpt ) . '</td>
-	<td class="desc column-desc" data-colname="' . esc_attr__( 'Description' ) . '">' . esc_html( $post_content ) . '</td>
-	<td class="date column-date" data-colname="' . esc_attr__( 'Date' ) . '">' . esc_html( $date ) . '</td>';
+	<td class="alt column-alt" data-colname="' . esc_attr__( 'Alt Text' ) . '">' .
+		esc_html( $alt ) .
+	'</td>
+
+	<td class="caption column-caption" data-colname="' . esc_attr__( 'Caption' ) . '">' .
+		esc_html( $post_excerpt ) .
+	'</td>
+
+	<td class="desc column-desc" data-colname="' . esc_attr__( 'Description' ) . '">' .
+		esc_html( $post_content ) .
+	'</td>
+
+	<td class="date column-date" data-colname="' . esc_attr__( 'Date' ) . '">' .
+		esc_html( $date ) .
+	'</td>';
 
 	wp_send_json_success( $new_tr );
 }
@@ -4074,18 +4374,18 @@ function wp_ajax_query_themes() {
 
 		// Build HTML response
 		$theme_item = '<li id="' . esc_attr( $theme->slug ) . '" .
-			class="theme' . esc_attr( $active ) . '" . 
-			data-id="' . esc_attr( $theme->slug ) . '" . 
-			data-install-nonce="' . esc_url( $theme->install_url ) . '" . 
-			data-activate-nonce="' . esc_url( $theme->activate_url ) . '" . 
-			data-customize="' . esc_url( $theme->customize_url ) . '" . 
-			data-home="' . esc_url( $theme->homepage ) . '" . 
-			data-description="' . esc_attr( $theme->description ) . '" . 
-			data-tags="' . esc_attr( implode( ',', $theme->tags ) ) . '" . 
-			data-ratings="' . esc_attr( $theme->stars ) . '" . 
-			data-num-ratings="' . esc_attr( $theme->num_ratings ) . '" . 
-			data-version="' . esc_attr( $theme->version ) . '" . 
-			data-compatible-wp="' . absint( $theme->compatible_wp ) . '" . 
+			class="theme' . esc_attr( $active ) . '" .
+			data-id="' . esc_attr( $theme->slug ) . '" .
+			data-install-nonce="' . esc_url( $theme->install_url ) . '" .
+			data-activate-nonce="' . esc_url( $theme->activate_url ) . '" .
+			data-customize="' . esc_url( $theme->customize_url ) . '" .
+			data-home="' . esc_url( $theme->homepage ) . '" .
+			data-description="' . esc_attr( $theme->description ) . '" .
+			data-tags="' . esc_attr( implode( ',', $theme->tags ) ) . '" .
+			data-ratings="' . esc_attr( $theme->stars ) . '" .
+			data-num-ratings="' . esc_attr( $theme->num_ratings ) . '" .
+			data-version="' . esc_attr( $theme->version ) . '" .
+			data-compatible-wp="' . absint( $theme->compatible_wp ) . '" .
 			data-compatible-php="' . absint( $theme->compatible_php ) . '" .
 		>';
 

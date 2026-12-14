@@ -464,7 +464,8 @@ function update_core( $from, $to ) {
 
 	// Don't copy wp-content, we'll deal with that below.
 	// We also copy version.php last so failed updates report their old version.
-	$skip              = array( 'wp-content', 'wp-includes/version.php', 'composer.json' );
+	// Never copy a wp-config.php, which could have been written to the working directory.
+	$skip              = array( 'wp-content', 'wp-includes/version.php', 'wp-config.php', 'composer.json' );
 	$check_is_writable = array();
 
 	// Check to see which files don't really need updating.  The
