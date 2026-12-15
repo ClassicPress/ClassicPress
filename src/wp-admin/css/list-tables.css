@@ -1901,7 +1901,8 @@ div.action-links,
 	}
 
 	/* Hide ID column header cell in posts and pages table to fix layout on mobile */
-	#posts-filter .wp-list-table th.column-id {
+	#posts-filter .wp-list-table th.column-id,
+	#posts-filter .wp-list-table td.column-id {
 		display: none;
 	}
 
