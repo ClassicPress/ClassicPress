@@ -539,7 +539,7 @@ document.addEventListener( 'DOMContentLoaded', function() {
 		} else if ( settingId === 'background_attachment' ) {
 			_updatedControlsWatcher.background_attachment = input.checked ? 'scroll' : 'fixed';
 		} else {
-			_updatedControlsWatcher[ settingId ] = input.checked ? input.value : '';
+			_updatedControlsWatcher[ settingId ] = input.checked;
 		}
 
 		markChangesetDirty();
