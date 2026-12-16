@@ -413,6 +413,26 @@ class Tests_Admin_includesScreen extends WP_UnitTestCase {
 		$this->assertSame( $screen->get_options(), array() );
 	}
 
+	/**
+	 * With a help sidebar but no help tabs and no screen options, the
+	 * #screen-meta-container wrapper must still be closed.
+	 */
+	public function test_render_screen_meta_closes_container_without_help_tabs() {
+		add_filter( 'screen_options_show_screen', '__return_false' );
+
+		set_current_screen( 'profile' );
+		$screen = get_current_screen();
+		$screen->set_help_sidebar( '<p>Sidebar</p>' );
+		$screen->remove_help_tabs();
+
+		ob_start();
+		$screen->render_screen_meta();
+		$output = ob_get_clean();
+
+		$this->assertStringContainsString( 'id="screen-meta-container"', $output );
+		$this->assertSame( substr_count( $output, '<div' ), substr_count( $output, '</div>' ) );
+	}
+
 	public function test_in_admin() {
 		set_current_screen( 'edit.php' );
 		$this->assertTrue( get_current_screen()->in_admin() );
