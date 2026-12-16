@@ -253,9 +253,12 @@ if ( ! function_exists( 'wp_install_defaults' ) ) :
 
 		foreach ( $default_links as $link ) {
 			$wpdb->insert( $wpdb->links, $link );
-			$wpdb->insert( $wpdb->term_relationships, array(
-				'term_taxonomy_id' => $blogroll_tt_id,
-				'object_id' => $wpdb->insert_id )
+			$wpdb->insert(
+				$wpdb->term_relationships,
+				array(
+					'term_taxonomy_id' => $blogroll_tt_id,
+					'object_id' => $wpdb->insert_id,
+				)
 			);
 		}
 
