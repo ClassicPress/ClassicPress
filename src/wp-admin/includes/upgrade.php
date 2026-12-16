@@ -191,7 +191,8 @@ if ( ! function_exists( 'wp_install_defaults' ) ) :
 			$blogroll_id = $wpdb->get_var( $wpdb->prepare( "SELECT cat_ID FROM {$wpdb->sitecategories} WHERE category_nicename = %s", $cat_slug ) );
 			if ( $blogroll_id == null ) {
 				$wpdb->insert(
-					$wpdb->sitecategories, array(
+					$wpdb->sitecategories,
+					array(
 						'cat_ID' => 0,
 						'cat_name' => $cat_name,
 						'category_nicename' => $cat_slug,
@@ -206,14 +207,17 @@ if ( ! function_exists( 'wp_install_defaults' ) ) :
 		}
 
 		$wpdb->insert(
-			$wpdb->terms, array(
+			$wpdb->terms,
+			array(
 				'term_id' => $blogroll_id,
 				'name' => $cat_name,
-				'slug' => $cat_slug, 'term_group' => 0,
+				'slug' => $cat_slug,
+				'term_group' => 0,
 			)
 		);
 		$wpdb->insert(
-			$wpdb->term_taxonomy, array(
+			$wpdb->term_taxonomy,
+			array(
 				'term_id' => $blogroll_id,
 				'taxonomy' => 'link_category',
 				'description' => '',
@@ -227,26 +231,26 @@ if ( ! function_exists( 'wp_install_defaults' ) ) :
 		$default_links = array();
 		$default_links[] = array(
 			'link_url' => __( 'https://docs.classicpress.net/' ),
-			'link_name' => __( 'Documentation' )
+			'link_name' => __( 'Documentation' ),
 		);
 		$default_links[] = array(
 			'link_url' => __( 'https://www.classicpress.net/blog/' ),
 			'link_name' => __( 'ClassicPress News' ),
-			'link_rss' => __( 'https://www.classicpress.net/blog/feed/' )
+			'link_rss' => __( 'https://www.classicpress.net/blog/feed/' ),
 		);
 		$default_links[] = array(
 			'link_url' => __( 'https://forums.classicpress.net/' ),
-			'link_name' => __( 'Support Forums' )
+			'link_name' => __( 'Support Forums' ),
 		);
 		$default_links[] = array(
 			'link_url' => 'https://directory.classicpress.net/plugins/',
-			'link_name' => __( 'Plugins' )
+			'link_name' => __( 'Plugins' ),
 		);
 		$default_links[] = array(
 			'link_url' => 'https://directory.classicpress.net/themes/',
-			'link_name' => __( 'Themes' )
+			'link_name' => __( 'Themes' ),
 		);
-	
+
 		foreach ( $default_links as $link ) {
 			$wpdb->insert( $wpdb->links, $link );
 			$wpdb->insert( $wpdb->term_relationships, array(
