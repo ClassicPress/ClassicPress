@@ -187,24 +187,7 @@ if ( ! function_exists( 'wp_install_defaults' ) ) :
 		/* translators: Default link category slug */
 		$cat_slug = sanitize_title( _x( 'Blogroll', 'Default link category slug' ) );
 
-		if ( global_terms_enabled() ) {
-			$blogroll_id = $wpdb->get_var( $wpdb->prepare( "SELECT cat_ID FROM {$wpdb->sitecategories} WHERE category_nicename = %s", $cat_slug ) );
-			if ( $blogroll_id == null ) {
-				$wpdb->insert(
-					$wpdb->sitecategories,
-					array(
-						'cat_ID' => 0,
-						'cat_name' => $cat_name,
-						'category_nicename' => $cat_slug,
-						'last_updated' => current_time( 'mysql', true ),
-					)
-				);
-				$blogroll_id = $wpdb->insert_id;
-			}
-			update_option( 'default_link_category', $blogroll_id );
-		} else {
-			$blogroll_id = 2;
-		}
+		$blogroll_id = 2;
 
 		$wpdb->insert(
 			$wpdb->terms,
