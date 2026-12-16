@@ -183,23 +183,23 @@ if ( ! function_exists( 'wp_install_defaults' ) ) :
 		$cat_tt_id = $wpdb->insert_id;
 
 		// Default link category
-		$cat_name = __('Blogroll');
+		$cat_name = __( 'Blogroll' );
 		/* translators: Default link category slug */
-		$cat_slug = sanitize_title(_x('Blogroll', 'Default link category slug'));
+		$cat_slug = sanitize_title( _x( 'Blogroll', 'Default link category slug' ) );
 	
 		if ( global_terms_enabled() ) {
 			$blogroll_id = $wpdb->get_var( $wpdb->prepare( "SELECT cat_ID FROM {$wpdb->sitecategories} WHERE category_nicename = %s", $cat_slug ) );
 			if ( $blogroll_id == null ) {
-				$wpdb->insert( $wpdb->sitecategories, array('cat_ID' => 0, 'cat_name' => $cat_name, 'category_nicename' => $cat_slug, 'last_updated' => current_time('mysql', true)) );
+				$wpdb->insert( $wpdb->sitecategories, array( 'cat_ID' => 0, 'cat_name' => $cat_name, 'category_nicename' => $cat_slug, 'last_updated' => current_time('mysql', true) ) );
 				$blogroll_id = $wpdb->insert_id;
 			}
-			update_option('default_link_category', $blogroll_id);
+			update_option( 'default_link_category', $blogroll_id );
 		} else {
 			$blogroll_id = 2;
 		}
 	
-		$wpdb->insert( $wpdb->terms, array('term_id' => $blogroll_id, 'name' => $cat_name, 'slug' => $cat_slug, 'term_group' => 0) );
-		$wpdb->insert( $wpdb->term_taxonomy, array('term_id' => $blogroll_id, 'taxonomy' => 'link_category', 'description' => '', 'parent' => 0, 'count' => 5));
+		$wpdb->insert( $wpdb->terms, array( 'term_id' => $blogroll_id, 'name' => $cat_name, 'slug' => $cat_slug, 'term_group' => 0 ) );
+		$wpdb->insert( $wpdb->term_taxonomy, array( 'term_id' => $blogroll_id, 'taxonomy' => 'link_category', 'description' => '', 'parent' => 0, 'count' => 5) );
 		$blogroll_tt_id = $wpdb->insert_id;
 	
 		// Now drop in some default links
@@ -221,8 +221,8 @@ if ( ! function_exists( 'wp_install_defaults' ) ) :
 									'link_name' => __( 'Themes' ) );
 	
 		foreach ( $default_links as $link ) {
-			$wpdb->insert( $wpdb->links, $link);
-			$wpdb->insert( $wpdb->term_relationships, array('term_taxonomy_id' => $blogroll_tt_id, 'object_id' => $wpdb->insert_id) );
+			$wpdb->insert( $wpdb->links, $link );
+			$wpdb->insert( $wpdb->term_relationships, array( 'term_taxonomy_id' => $blogroll_tt_id, 'object_id' => $wpdb->insert_id ) );
 		}
 
 		// First post.
