@@ -5935,7 +5935,7 @@ function _doing_it_wrong( $function_name, $message, $version ) {
 			$message .= ' ' . sprintf(
 				/* translators: %s: Documentation URL. */
 				__( 'Please see <a href="%s">Debugging in ClassicPress</a> for more information.' ),
-				__( 'https://wordpress.org/documentation/article/debugging-in-wordpress/' )
+				__( 'https://docs.classicpress.net/user-guides/advanced-classicpress-guides/debugging-in-classicpress/' )
 			);
 
 			trigger_error(
@@ -5955,7 +5955,7 @@ function _doing_it_wrong( $function_name, $message, $version ) {
 
 			$message .= sprintf(
 				' Please see <a href="%s">Debugging in WordPress</a> for more information.',
-				'https://wordpress.org/documentation/article/debugging-in-wordpress/'
+				'https://docs.classicpress.net/user-guides/advanced-classicpress-guides/debugging-in-classicpress/'
 			);
 
 			trigger_error(

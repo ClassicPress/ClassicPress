@@ -1164,7 +1164,7 @@ class WP_Site_Health {
 			'actions'     => sprintf(
 				'<p><a href="%s" target="_blank" rel="noopener">%s <span class="screen-reader-text">%s</span><span aria-hidden="true" class="dashicons dashicons-external"></span></a></p>',
 				/* translators: Localized version of ClassicPress requirements if one exists. */
-				esc_url( __( 'https://wordpress.org/about/requirements/' ) ),
+				esc_url( __( 'https://www.classicpress.net/requirements/' ) ),
 				__( 'Learn more about what ClassicPress requires to run.' ),
 				/* translators: Hidden accessibility text. */
 				__( '(opens in a new tab)' )
@@ -1281,7 +1281,7 @@ class WP_Site_Health {
 			$result['actions'] = sprintf(
 				'<p><a href="%s" target="_blank" rel="noopener">%s <span class="screen-reader-text">%s</span><span aria-hidden="true" class="dashicons dashicons-external"></span></a></p>',
 				/* translators: Localized Support reference. */
-				esc_url( __( 'https://wordpress.org/support' ) ),
+				esc_url( __( 'https://forums.classicpress.net/c/support' ) ),
 				__( 'Get help resolving this issue.' ),
 				/* translators: Hidden accessibility text. */
 				__( '(opens in a new tab)' )
@@ -1319,7 +1319,7 @@ class WP_Site_Health {
 			'actions'     => sprintf(
 				'<p><a href="%s" target="_blank" rel="noopener">%s <span class="screen-reader-text">%s</span><span aria-hidden="true" class="dashicons dashicons-external"></span></a></p>',
 				/* translators: Documentation explaining debugging in WordPress. */
-				esc_url( __( 'https://wordpress.org/documentation/article/debugging-in-wordpress/' ) ),
+				esc_url( __( 'https://docs.classicpress.net/user-guides/advanced-classicpress-guides/debugging-in-classicpress/' ) ),
 				__( 'Learn more about debugging in ClassicPress.' ),
 				/* translators: Hidden accessibility text. */
 				__( '(opens in a new tab)' )
@@ -1394,7 +1394,7 @@ class WP_Site_Health {
 			'actions'     => sprintf(
 				'<p><a href="%s" target="_blank" rel="noopener">%s <span class="screen-reader-text">%s</span><span aria-hidden="true" class="dashicons dashicons-external"></span></a></p>',
 				/* translators: Documentation explaining debugging in WordPress. */
-				esc_url( __( 'https://docs.classicpress.net/user-guides/editing-wp-config-php/' ) ),
+				esc_url( __( 'https://docs.classicpress.net/user-guides/advanced-classicpress-guides/editing-wp-config-php/' ) ),
 				__( 'Learn more about working with wp-config.php in ClassicPress.' ),
 				/* translators: Hidden accessibility text. */
 				__( '(opens in a new tab)' )
@@ -2163,7 +2163,7 @@ class WP_Site_Health {
 
 		$docs_link = sprintf(
 			'<p>' . __( 'You can easily adjust script concatenation in <code>wp-config.php</code>. <a href="%s">Learn more</a>.' ) . '</p>',
-			'https://docs.classicpress.net/user-guides/editing-wp-config-php/#understanding-concatenate_scripts'
+			'https://docs.classicpress.net/user-guides/advanced-classicpress-guides/editing-wp-config-php/#understanding-concatenate_scripts'
 		);
 
 		if ( ! str_starts_with( $transient['protocol'], 'http/1' ) ) {
@@ -2481,7 +2481,7 @@ class WP_Site_Health {
 			'label'       => '',
 			'actions'     => sprintf(
 				'<p><a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s <span class="screen-reader-text">%3$s</span><span aria-hidden="true" class="dashicons dashicons-external"></span></a></p>',
-				__( 'https://wordpress.org/documentation/article/optimization/#Caching' ),
+				__( 'https://developer.wordpress.org/advanced-administration/performance/optimization/#caching' ),
 				__( 'Learn more about page cache' ),
 				/* translators: Hidden accessibility text. */
 				__( '(opens in a new tab)' )
@@ -2590,7 +2590,7 @@ class WP_Site_Health {
 		$action_url = apply_filters(
 			'site_status_persistent_object_cache_url',
 			/* translators: Localized Support reference. */
-			__( 'https://wordpress.org/documentation/article/optimization/#persistent-object-cache' )
+			__( 'https://developer.wordpress.org/advanced-administration/performance/optimization/#object-caching' )
 		);
 
 		$result = array(
