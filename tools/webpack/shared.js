@@ -40,15 +40,6 @@ const baseConfig = ( env ) => {
 				} )
 			]
 		},
-		module: {
-			rules: [
-				{
-					test: /\.js$/,
-					use: [ 'source-map-loader' ],
-					enforce: 'pre'
-				}
-			]
-		},
 		resolve: {
 			modules: [
 				baseDir,
