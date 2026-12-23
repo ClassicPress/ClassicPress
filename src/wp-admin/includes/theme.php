@@ -671,14 +671,7 @@ function wp_prepare_themes_for_js( $themes = null ) {
 		$can_customize          = current_user_can( 'customize' );
 
 		if ( $can_customize && $can_edit_theme_options ) {
-			$customize_action = esc_url(
-				add_query_arg(
-					array(
-						'return' => urlencode( sanitize_url( remove_query_arg( wp_removable_query_args(), wp_unslash( $_SERVER['REQUEST_URI'] ) ) ) ),
-					),
-					wp_customize_url( $slug )
-				)
-			);
+			$customize_action = esc_url( wp_customize_url( $slug ) );
 		}
 
 		$update_requires_wp  = isset( $updates[ $slug ]['requires'] ) ? $updates[ $slug ]['requires'] : null;
