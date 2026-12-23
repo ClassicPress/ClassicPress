@@ -140,8 +140,8 @@ if ( ! function_exists( 'wp_install_defaults' ) ) :
 	/**
 	 * Creates the initial content for a newly-installed site.
 	 *
-	 * Adds the default "Uncategorized" category, the first post (with comment),
-	 * first page, and default widgets for default theme for the current version.
+	 * Adds the default "Uncategorized" category, the default link category and links,
+	 * the first post (with comment), the first page, and default theme widgets.
 	 *
 	 * @since 2.1.0
 	 *
@@ -181,6 +181,88 @@ if ( ! function_exists( 'wp_install_defaults' ) ) :
 			)
 		);
 		$cat_tt_id = $wpdb->insert_id;
+
+		// Default link category.
+		$cat_name = __( 'Blogroll' );
+		/* translators: Default link category slug. */
+		$cat_slug = sanitize_title( _x( 'Blogroll', 'Default link category slug' ) );
+
+		$blogroll_id = 2;
+
+		$blogroll_term_inserted = $wpdb->insert(
+			$wpdb->terms,
+			array(
+				'term_id'    => $blogroll_id,
+				'name'       => $cat_name,
+				'slug'       => $cat_slug,
+				'term_group' => 0,
+			)
+		);
+
+		if ( $blogroll_term_inserted && $wpdb->insert(
+			$wpdb->term_taxonomy,
+			array(
+				'term_id'     => $blogroll_id,
+				'taxonomy'    => 'link_category',
+				'description' => '',
+				'parent'      => 0,
+				'count'       => 0,
+			)
+		) ) {
+			$blogroll_tt_id = $wpdb->insert_id;
+
+			// Default links.
+			$default_links = array(
+				array(
+					'link_url'  => __( 'https://docs.classicpress.net/' ),
+					'link_name' => __( 'Documentation' ),
+				),
+				array(
+					'link_url'  => __( 'https://www.classicpress.net/blog/' ),
+					'link_name' => __( 'ClassicPress News' ),
+					'link_rss'  => __( 'https://www.classicpress.net/blog/feed/' ),
+				),
+				array(
+					'link_url'  => __( 'https://forums.classicpress.net/' ),
+					'link_name' => __( 'Support Forums' ),
+				),
+				array(
+					'link_url'  => 'https://directory.classicpress.net/plugins/',
+					'link_name' => __( 'Plugins' ),
+				),
+				array(
+					'link_url'  => 'https://directory.classicpress.net/themes/',
+					'link_name' => __( 'Themes' ),
+				),
+			);
+
+			$link_count = 0;
+			foreach ( $default_links as $link ) {
+				$link['link_notes'] = '';
+				if ( ! $wpdb->insert( $wpdb->links, $link ) ) {
+					continue;
+				}
+
+				$link_id = $wpdb->insert_id;
+				if ( $wpdb->insert(
+					$wpdb->term_relationships,
+					array(
+						'term_taxonomy_id' => $blogroll_tt_id,
+						'object_id'        => $link_id,
+					)
+				) ) {
+					++$link_count;
+				} else {
+					$wpdb->delete( $wpdb->links, array( 'link_id' => $link_id ) );
+				}
+			}
+
+			$wpdb->update(
+				$wpdb->term_taxonomy,
+				array( 'count' => $link_count ),
+				array( 'term_taxonomy_id' => $blogroll_tt_id )
+			);
+		}
 
 		// First post.
 		$now             = current_time( 'mysql' );
