@@ -198,7 +198,11 @@ function core_upgrade_preamble() {
 
 			if ( false !== $should_auto_update && true !== $auto_updater_disabled && false !== $auto_update_core ) {
 				echo '<p>';
-				_e( 'Future security updates should be applied automatically.' );
+				if ( 'patch' === $should_auto_update ) {
+					_e( 'Future security updates should be applied automatically.' );
+				} else {
+					_e( 'Future updates should be applied automatically.' );
+				}
 				echo "</p>\n";
 			}
 		}
