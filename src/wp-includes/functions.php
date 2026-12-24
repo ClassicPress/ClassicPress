@@ -8803,3 +8803,148 @@ function wp_admin_notice( $message, $args = array() ) {
 
 	echo wp_kses_post( wp_get_admin_notice( $message, $args ) );
 }
+
+/**
+ * Configures PHPMailer to send through the mail server set in wp-config.php.
+ *
+ * CP_MAIL_HOST turns on SMTP.
+ * When it is omitted or empty, wp_mail() uses PHP mail() and ignores the other SMTP constants below.
+ *
+ * - CP_MAIL_PORT: Optional. Defaults to 465 when CP_MAIL_ENCRYPTION is 'ssl', and to 587 otherwise.
+ * - CP_MAIL_ENCRYPTION: Optional. 'tls' (default, STARTTLS), 'ssl' (implicit TLS) or 'none'. Any other value is treated as 'tls'.
+ * - CP_MAIL_USER: Optional. When set, SMTP login is on. When omitted, SMTP login is off.
+ * - CP_MAIL_PASSWORD: Used only with CP_MAIL_USER. Empty when omitted.
+ * - CP_MAIL_TIMEOUT: Optional. Seconds to wait for the mail server. Defaults to 30.
+ *
+ * Empty values count as omitted.
+ *
+ * When the mail server cannot be reached or rejects the login, wp_mail() returns false and fires the {@see 'wp_mail_failed'} action.
+ * The request can wait up to the timeout before that happens.
+ *
+ * This runs before the {@see 'phpmailer_init'} action.
+ * A plugin that changes the mailer in that action replaces only the properties it sets.
+ * The other properties keep the values from these constants.
+ * For example, a plugin that sets only Host and Port still sends with the Username, Password and SMTPAuth values from CP_MAIL_USER and CP_MAIL_PASSWORD.
+ * A plugin that sends through its own mail server must set all the SMTP properties, or the site must not define these constants.
+ *
+ * @since CP-2.8.0
+ * @access private
+ *
+ * @param PHPMailer\PHPMailer\PHPMailer $phpmailer The PHPMailer instance.
+ */
+function _cp_mail_use_smtp( $phpmailer ) {
+	$encryption = _cp_mail_get_smtp_encryption();
+
+	$phpmailer->isSMTP();
+	$phpmailer->Host = CP_MAIL_HOST;
+	$phpmailer->Port = _cp_mail_get_smtp_port( $encryption );
+
+	$phpmailer->Timeout = _cp_mail_get_smtp_timeout();
+
+	_cp_mail_set_smtp_auth( $phpmailer );
+	_cp_mail_set_smtp_encryption( $phpmailer, $encryption );
+}
+
+/**
+ * Gets the SMTP encryption type from CP_MAIL_ENCRYPTION.
+ *
+ * @since CP-2.8.0
+ * @access private
+ *
+ * @return string 'tls', 'ssl' or 'none'. Defaults to 'tls'.
+ */
+function _cp_mail_get_smtp_encryption() {
+	if ( ! defined( 'CP_MAIL_ENCRYPTION' ) ) {
+		return 'tls';
+	}
+
+	return strtolower( (string) CP_MAIL_ENCRYPTION );
+}
+
+/**
+ * Gets the SMTP port from CP_MAIL_PORT, or the default port for the encryption type.
+ *
+ * @since CP-2.8.0
+ * @access private
+ *
+ * @param string $encryption The encryption type.
+ * @return int The SMTP port.
+ */
+function _cp_mail_get_smtp_port( $encryption ) {
+	if ( defined( 'CP_MAIL_PORT' ) && CP_MAIL_PORT ) {
+		return (int) CP_MAIL_PORT;
+	}
+
+	if ( 'ssl' === $encryption ) {
+		return 465;
+	}
+
+	return 587;
+}
+
+/**
+ * Gets the SMTP timeout in seconds from CP_MAIL_TIMEOUT.
+ *
+ * PHPMailer waits up to 300 seconds by default, which can hang a request.
+ *
+ * @since CP-2.8.0
+ * @access private
+ *
+ * @return int The SMTP timeout in seconds. Defaults to 30.
+ */
+function _cp_mail_get_smtp_timeout() {
+	if ( defined( 'CP_MAIL_TIMEOUT' ) && CP_MAIL_TIMEOUT ) {
+		return (int) CP_MAIL_TIMEOUT;
+	}
+
+	return 30;
+}
+
+/**
+ * Sets SMTP authentication from CP_MAIL_USER and CP_MAIL_PASSWORD.
+ *
+ * @since CP-2.8.0
+ * @access private
+ *
+ * @param PHPMailer\PHPMailer\PHPMailer $phpmailer The PHPMailer instance.
+ */
+function _cp_mail_set_smtp_auth( $phpmailer ) {
+	if ( ! defined( 'CP_MAIL_USER' ) || ! CP_MAIL_USER ) {
+		$phpmailer->SMTPAuth = false;
+		return;
+	}
+
+	$phpmailer->SMTPAuth = true;
+	$phpmailer->Username = CP_MAIL_USER;
+	$phpmailer->Password = '';
+
+	if ( defined( 'CP_MAIL_PASSWORD' ) ) {
+		$phpmailer->Password = CP_MAIL_PASSWORD;
+	}
+}
+
+/**
+ * Sets SMTP encryption for the encryption type.
+ *
+ * @since CP-2.8.0
+ * @access private
+ *
+ * @param PHPMailer\PHPMailer\PHPMailer $phpmailer  The PHPMailer instance.
+ * @param string                        $encryption The encryption type.
+ */
+function _cp_mail_set_smtp_encryption( $phpmailer, $encryption ) {
+	if ( 'none' === $encryption ) {
+		$phpmailer->SMTPSecure  = '';
+		$phpmailer->SMTPAutoTLS = false;
+		return;
+	}
+
+	$phpmailer->SMTPAutoTLS = true;
+
+	if ( 'ssl' === $encryption ) {
+		$phpmailer->SMTPSecure = 'ssl';
+		return;
+	}
+
+	$phpmailer->SMTPSecure = 'tls';
+}
