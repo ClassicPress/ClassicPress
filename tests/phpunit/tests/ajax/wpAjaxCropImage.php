@@ -188,8 +188,6 @@ class Tests_Ajax_WpAjaxCropImage extends WP_Ajax_UnitTestCase {
 
 	/**
 	 * Prepares $_POST for crop-image ajax action.
-	 *
-	 * @param WP_Post $attachment
 	 */
 	private function prepare_post( WP_Post $attachment ) {
 		$_POST = array(
@@ -213,8 +211,6 @@ class Tests_Ajax_WpAjaxCropImage extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * @param WP_Post $attachment
-	 *
 	 * @return string
 	 */
 	private function get_attachment_filename( WP_Post $attachment ) {

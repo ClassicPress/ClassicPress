@@ -28,8 +28,6 @@ final class WP_Recovery_Mode_Email_Service {
 	 * WP_Recovery_Mode_Email_Service constructor.
 	 *
 	 * @since 5.2.0
-	 *
-	 * @param WP_Recovery_Mode_Link_Service $link_service
 	 */
 	public function __construct( WP_Recovery_Mode_Link_Service $link_service ) {
 		$this->link_service = $link_service;

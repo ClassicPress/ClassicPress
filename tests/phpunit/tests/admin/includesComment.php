@@ -21,8 +21,6 @@ class Tests_Admin_IncludesComment extends WP_UnitTestCase {
 
 	/**
 	 * Create the post and comments for the tests.
-	 *
-	 * @param WP_UnitTest_Factory $factory
 	 */
 	public static function wpSetUpBeforeClass( WP_UnitTest_Factory $factory ) {
 		self::$post_id = $factory->post->create();

@@ -95,8 +95,6 @@ class WP_Translation_Controller_Convert_Tests extends WP_UnitTestCase {
 	/**
 	 * @dataProvider data_invalid_files
 	 *
-	 * @param string $type
-	 * @param string $file_contents
 	 * @param string|bool $expected_error
 	 */
 	public function test_invalid_files( string $type, string $file_contents, $expected_error = null ) {
@@ -176,8 +174,6 @@ class WP_Translation_Controller_Convert_Tests extends WP_UnitTestCase {
 	 * @covers WP_Translation_File::translate
 	 *
 	 * @dataProvider data_simple_example_files
-	 *
-	 * @param string $file
 	 */
 	public function test_simple_translation_files( string $file ) {
 		$controller = new WP_Translation_Controller();
@@ -477,9 +473,6 @@ class WP_Translation_Controller_Convert_Tests extends WP_UnitTestCase {
 
 	/**
 	 * @dataProvider data_export_matrix
-	 *
-	 * @param string $source_file
-	 * @param string $destination_format
 	 */
 	public function test_convert_format( string $source_file, string $destination_format ) {
 		$destination_file = $this->temp_filename();

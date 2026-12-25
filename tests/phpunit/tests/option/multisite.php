@@ -215,9 +215,6 @@ if ( is_multisite() ) :
 		/**
 		 * @dataProvider data_email_domains
 		 *
-		 * @param $option_value
-		 * @param $sanitized_option_value
-		 *
 		 * @covers ::update_site_option
 		 * @covers ::get_site_option
 		 */
@@ -228,9 +225,6 @@ if ( is_multisite() ) :
 
 		/**
 		 * @dataProvider data_email_domains
-		 *
-		 * @param $option_value
-		 * @param $sanitized_option_value
 		 *
 		 * @covers ::update_site_option
 		 * @covers ::get_site_option
