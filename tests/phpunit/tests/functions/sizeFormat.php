@@ -74,10 +74,6 @@ class Tests_Functions_SizeFormat extends WP_UnitTestCase {
 
 	/**
 	 * @dataProvider _data_size_format
-	 *
-	 * @param $bytes
-	 * @param $decimals
-	 * @param $expected
 	 */
 	public function test_size_format( $bytes, $decimals, $expected ) {
 		$this->assertSame( $expected, size_format( $bytes, $decimals ) );

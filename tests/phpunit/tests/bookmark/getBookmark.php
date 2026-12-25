@@ -14,8 +14,6 @@ class Tests_Bookmark_GetBookmark extends WP_UnitTestCase {
 
 	/**
 	 * Create and get a bookmark for the tests.
-	 *
-	 * @param WP_UnitTest_Factory $factory
 	 */
 	public static function wpSetUpBeforeClass( WP_UnitTest_Factory $factory ) {
 		self::$bookmark = $factory->bookmark->create_and_get();

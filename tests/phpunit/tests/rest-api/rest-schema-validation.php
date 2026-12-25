@@ -1885,10 +1885,6 @@ class WP_Test_REST_Schema_Validation extends WP_UnitTestCase {
 	 * @ticket 51025
 	 *
 	 * @dataProvider data_combining_operation_error_message
-	 *
-	 * @param $data
-	 * @param $schema
-	 * @param $expected
 	 */
 	public function test_combining_operation_error_message( $data, $schema, $expected ) {
 		$is_valid = rest_validate_value_from_schema( $data, $schema, 'foo' );
