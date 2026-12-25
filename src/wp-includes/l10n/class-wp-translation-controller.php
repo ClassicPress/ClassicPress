@@ -55,8 +55,6 @@ final class WP_Translation_Controller {
 	 * The instance will be created if it does not exist yet.
 	 *
 	 * @since 6.5.0
-	 *
-	 * @return WP_Translation_Controller
 	 */
 	public static function get_instance(): WP_Translation_Controller {
 		if ( null === self::$instance ) {
