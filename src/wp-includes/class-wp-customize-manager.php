@@ -259,7 +259,6 @@ final class WP_Customize_Manager {
 	 * Lazy cache: only computes when first needed
 	 *
 	 * @since CP-2.8.0
-	 * @var array
 	 */
 	private ?array $controls_data_by_section_cache = null;
 
