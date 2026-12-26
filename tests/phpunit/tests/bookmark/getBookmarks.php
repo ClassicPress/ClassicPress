@@ -26,10 +26,11 @@ class Tests_Bookmark_GetBookmarks extends WP_UnitTestCase {
 	}
 
 	public function test_adding_bookmark_should_bust_get_bookmarks_cache() {
-		$bookmarks = self::factory()->bookmark->create_many( 2 );
+		self::factory()->bookmark->create_many( 2 );
+		$bookmarks = $this->get_visible_bookmark_ids();
 
 		// Prime cache.
-		$found1 = get_bookmarks(
+		get_bookmarks(
 			array(
 				'orderby' => 'link_id',
 			)
@@ -80,7 +81,8 @@ class Tests_Bookmark_GetBookmarks extends WP_UnitTestCase {
 	}
 
 	public function test_exclude_param_gets_properly_parsed_as_list() {
-		$bookmarks = self::factory()->bookmark->create_many( 3 );
+		self::factory()->bookmark->create_many( 3 );
+		$bookmarks = $this->get_visible_bookmark_ids();
 
 		$found = get_bookmarks(
 			array(
@@ -98,7 +100,8 @@ class Tests_Bookmark_GetBookmarks extends WP_UnitTestCase {
 	}
 
 	public function test_include_param_gets_properly_parsed_as_list() {
-		$bookmarks = self::factory()->bookmark->create_many( 3 );
+		self::factory()->bookmark->create_many( 3 );
+		$bookmarks = $this->get_visible_bookmark_ids();
 
 		$found = get_bookmarks(
 			array(
@@ -140,6 +143,12 @@ class Tests_Bookmark_GetBookmarks extends WP_UnitTestCase {
 		}
 
 		// Equal sets != same order.
-		$this->assertEqualSets( $bookmarks, $found_ids );
+		$this->assertEqualSets( $this->get_visible_bookmark_ids(), $found_ids );
+	}
+
+	private function get_visible_bookmark_ids() {
+		global $wpdb;
+
+		return $wpdb->get_col( "SELECT link_id FROM $wpdb->links WHERE link_visible = 'Y'" );
 	}
 }

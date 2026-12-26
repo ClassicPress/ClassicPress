@@ -176,11 +176,11 @@ if ( is_multisite() ) :
 				// The table should exist.
 				$this->assertNotEmpty( $table_fields );
 
-				// And the table should not be empty, unless commentmeta, termmeta, or links.
+				// Check whether the table contains default data.
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				$result = $wpdb->get_results( "SELECT * FROM $prefix$table LIMIT 1" );
 
-				if ( 'commentmeta' === $table || 'termmeta' === $table || 'links' === $table || 'object_relationships' === $table || 'object_relationshipmeta' === $table ) {
+				if ( 'commentmeta' === $table || 'termmeta' === $table || 'object_relationships' === $table || 'object_relationshipmeta' === $table ) {
 					$this->assertEmpty( $result );
 				} else {
 					$this->assertNotEmpty( $result );
