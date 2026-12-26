@@ -78,10 +78,6 @@ if ( is_multisite() ) :
 		/**
 		 * @expectedDeprecated wp_get_sites
 		 * @dataProvider data_wp_get_sites
-		 *
-		 * @param $expected
-		 * @param $args
-		 * @param $error
 		 */
 		public function test_wp_get_sites( $expected, $args, $error ) {
 			$this->assertCount( $expected, wp_get_sites( $args ), $error );

@@ -115,9 +115,6 @@ class Tests_Option_NetworkOption extends WP_UnitTestCase {
 	/**
 	 * @dataProvider data_network_id_parameter
 	 *
-	 * @param $network_id
-	 * @param $expected_response
-	 *
 	 * @covers ::add_network_option
 	 */
 	public function test_add_network_option_network_id_parameter( $network_id, $expected_response ) {
@@ -129,9 +126,6 @@ class Tests_Option_NetworkOption extends WP_UnitTestCase {
 
 	/**
 	 * @dataProvider data_network_id_parameter
-	 *
-	 * @param $network_id
-	 * @param $expected_response
 	 *
 	 * @covers ::get_network_option
 	 */

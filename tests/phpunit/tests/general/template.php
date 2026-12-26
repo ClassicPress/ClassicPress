@@ -227,7 +227,6 @@ class Tests_General_Template extends WP_UnitTestCase {
 	 *
 	 * @since 4.3.0
 	 *
-	 * @param $meta_tags
 	 * @return array
 	 */
 	public function custom_site_icon_meta_tag( $meta_tags ) {

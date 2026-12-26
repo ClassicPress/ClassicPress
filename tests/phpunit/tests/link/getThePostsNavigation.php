@@ -13,8 +13,6 @@ class Tests_Link_GetThePostsNavigation extends WP_UnitTestCase {
 
 	/**
 	 * Creates posts before any tests run.
-	 *
-	 * @param WP_UnitTest_Factory $factory
 	 */
 	public static function wpSetUpBeforeClass( WP_UnitTest_Factory $factory ) {
 		$factory->post->create_many( 3 );
