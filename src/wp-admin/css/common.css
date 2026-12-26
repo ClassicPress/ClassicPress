@@ -3896,9 +3896,20 @@ img {
 	}
 
 	#screen-meta-container {
-		top: 46px;
-		right: 10px;
+		position: static;
+		width: calc(100% - 10px);
+	}
+
+	.privacy-settings #screen-meta-container,
+	.site-health #screen-meta-container {
 		width: calc(100% - 20px);
+		margin-left: 10px;
+	}
+
+	#screen-meta-links {
+		position: static;
+		float: right;
+		margin-right: 28px;
 	}
 
 	.wrap {
@@ -4186,23 +4197,6 @@ img {
 
 	html.wp-toolbar {
 		padding-top: 0;
-	}
-
-	#screen-meta-container {
-		position: static;
-		width: calc(100% - 10px);
-	}
-
-	.privacy-settings #screen-meta-container,
-	.site-health #screen-meta-container {
-		width: calc(100% - 20px);
-		margin-left: 10px;
-	}
-
-	#screen-meta-links {
-		position: static;
-		float: right;
-		margin-right: 28px;
 	}
 
 	.screen-reader-shortcut:focus {
