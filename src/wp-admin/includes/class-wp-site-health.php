@@ -2126,7 +2126,7 @@ class WP_Site_Health {
 				$result['description'],
 				'<p>' . __( 'There was an error detecting the site HTTP Protocol. Try reloading this page.' ) . '</p>'
 			);
-			return rest_ensure_response( $result );
+			return $result;
 		} else {
 			if ( str_starts_with( $transient['protocol'], 'http/1' ) ) {
 				$result['label'] = sprintf( __( 'HTTP Protocol is %s' ), strtoupper( $transient['protocol'] ) );
@@ -2142,7 +2142,7 @@ class WP_Site_Health {
 				$result['description'],
 				'<p>' . __( 'Your site appears to be using development code. This information may not be relevant.' ) . '</p>'
 			);
-			return rest_ensure_response( $result );
+			return $result;
 		}
 
 		if ( ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ) {
@@ -2150,7 +2150,7 @@ class WP_Site_Health {
 				$result['description'],
 				'<p>' . __( 'Your site is running with <code>SCRIPT_DEBUG</code> enabled in <code>wp-config.php</code>. This information may not be relevant.' ) . '</p>'
 			);
-			return rest_ensure_response( $result );
+			return $result;
 		}
 
 		if ( defined( 'CONCATENATE_SCRIPTS' ) ) {
@@ -2158,7 +2158,7 @@ class WP_Site_Health {
 				$result['description'],
 				'<p>' . __( 'Your site is running with <code>CONCATENATE_SCRIPTS</code> defined in <code>wp-config.php</code>. This information may not be relevant.' ) . '</p>'
 			);
-			return rest_ensure_response( $result );
+			return $result;
 		}
 
 		$docs_link = sprintf(
@@ -2189,7 +2189,7 @@ class WP_Site_Health {
 			}
 		}
 
-		return rest_ensure_response( $result );
+		return $result;
 	}
 
 	/**
