@@ -970,7 +970,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 
 		header = dialog.querySelector( 'header' );
 		header.after( clone.querySelector( '#audio-modal-content' ) );
-		header.querySelector( '.widget-modal-headings' ).style.padding = '0 0.5em 0 0.75em';
 		header.querySelector( '#widget-modal-title h2' ).textContent = AUDIO_WIDGET.audio_details;
 
 		dialog.querySelector( '.wp_audio_shortcode source' ).src = url;

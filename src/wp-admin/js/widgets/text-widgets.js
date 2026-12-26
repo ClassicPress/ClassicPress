@@ -1825,7 +1825,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 			dialog.style.width = '85%';
 			dialog.style.height = '85%';
 			dialog.dataset.nonce = nonces.edit;
-			header.querySelector( '.widget-modal-headings' ).style.padding = '0 0.5em 0 0.75em';
 			header.querySelector( '#widget-modal-title h2' ).textContent = TEXT_WIDGET.image_details;
 			dialog.querySelector( '#image-modal-content' ).dataset.widgetId = widget.id;
 			dialog.querySelector( '.widget-modal-left-sidebar' ).classList.add( 'hidden' );
