@@ -427,7 +427,9 @@ module.exports = function(grunt) {
 		webpack: {
 			min: webpackConfig( { environment: 'production', buildTarget: SOURCE_DIR, minify: true } ),
 			dev: webpackConfig( { environment: 'production', buildTarget: SOURCE_DIR, minify: false } ),
-			codemirror: require( './tools/webpack/codemirror.config.js' )( { buildTarget: SOURCE_DIR } )
+			codemirror: require( './tools/webpack/codemirror.config.js' )( { buildTarget: SOURCE_DIR } ),
+			mediadev: require( './tools/webpack/media.config.js' )( { mode: 'development' } ),
+			mediaprod: require( './tools/webpack/media.config.js' )( { mode: 'production' } )
 		},
 		sass: {
 			colors: {
@@ -619,6 +621,8 @@ module.exports = function(grunt) {
 					'wp-admin/js/**/*.js',
 					'wp-includes/js/*.js',
 					// Built scripts.
+					'!wp-includes/js/media-audiovideo.js',
+					'!wp-includes/js/media-models.js',
 					'!wp-includes/js/media-views.js',
 					// ClassicPress scripts inside directories
 					'wp-includes/js/jquery/jquery.table-hotkeys.js',
@@ -731,6 +735,8 @@ module.exports = function(grunt) {
 					'src/wp-admin/js/**/*.js',
 					'src/wp-includes/js/*.js',
 					// Built scripts.
+					'!src/wp-includes/js/media-audiovideo.js',
+					'!src/wp-includes/js/media-models.js',
 					'!src/wp-includes/js/media-views.js',
 					// ClassicPress scripts inside directories
 					'src/wp-includes/js/jquery/jquery.table-hotkeys.js',
@@ -878,18 +884,6 @@ module.exports = function(grunt) {
 				dest: BUILD_DIR,
 				ext: '.min.js',
 				src: ['wp-includes/js/wp-embed.js']
-			},
-			media: {
-				expand: true,
-				cwd: SOURCE_DIR,
-				dest: BUILD_DIR,
-				ext: '.min.js',
-				src: [
-					'wp-includes/js/media-audiovideo.js',
-					'wp-includes/js/media-grid.js',
-					'wp-includes/js/media-models.js',
-					'wp-includes/js/media-views.js'
-				]
 			},
 			jqueryui: {
 				output: {
@@ -1047,7 +1041,8 @@ module.exports = function(grunt) {
 	grunt.registerTask(
 		'precommit:js',
 		[
-			'rollup',
+			'webpack:mediadev',
+			'webpack:mediaprod',
 			'jshint:corejs',
 			'eslint:corejs',
 			'terser:masonry',
@@ -1251,24 +1246,6 @@ module.exports = function(grunt) {
 	);
 
 	grunt.registerTask(
-		'rollup',
-		function() {
-			const done = this.async();
-			grunt.util.spawn( {
-				cmd: 'node',
-				args: [ './node_modules/.bin/rollup', '--config' ]
-			}, ( error, { stdout, stderr } ) => {
-				if ( error ) {
-					throw error;
-				}
-				console.log( stdout );
-				console.error( stderr );
-				done();
-			} );
-		}
-	);
-
-	grunt.registerTask(
 		'emojiReplace',
 		function() {
 			const done = this.async();
@@ -1347,6 +1324,8 @@ module.exports = function(grunt) {
 			'copy:vendor-js',
 			'webpack:dev',
 			'webpack:min',
+			'webpack:mediadev',
+			'webpack:mediaprod',
 			'usebanner:js',
 			'copy:mediaelement-js',
 			'copy:filepond',
