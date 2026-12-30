@@ -853,11 +853,12 @@ ul.CodeMirror-hints {
 #widget-modal {
 	width: 95%;
 	height: 90%;
+	padding: 0;
 }
 #widget-modal .uploader-inline {
 	width: 100%;
 	padding: 4em 0;
-	margin: 2em 0;
+	margin: 2em 1em 2em 0;
 	border: 4px dashed #c3c4c7;
 	background-color: #ecf7e9;
 	box-sizing: border-box;
@@ -891,7 +892,6 @@ ul.CodeMirror-hints {
 .widget-modal-left-sidebar {
 	width: 200px;
 	min-width: 200px;
-	margin: -1em 0 -1em -1em;
 	background: #f6f7f7;
 	border-right: 1px solid #c3c4c7;
 	-webkit-user-select: none;
@@ -933,7 +933,7 @@ ul.CodeMirror-hints {
 }
 .widget-modal-header {
 	position: sticky;
-	top: -1em;
+	top: 0;
 	z-index: 999;
 	background: #fff;
 	border-bottom: 1px solid #dcdcde;
@@ -941,7 +941,7 @@ ul.CodeMirror-hints {
 .widget-modal-headings {
 	display: flex;
 	justify-content: space-between;
-	margin: 0 1em;
+	padding: 1em 1em 0;
 }
 .widget-modal-title {
 	margin-top: 1em;
@@ -950,10 +950,6 @@ ul.CodeMirror-hints {
 	font-size: 22px;
 	margin: 0;
 	line-height: 1.2;
-}
-.widget-modal-details {
-	font-size: 0.875rem;
-	margin-top: 0.875rem;
 }
 .widget-modal-close {
 	width: 46px;
@@ -1116,6 +1112,7 @@ ul.CodeMirror-hints {
 	margin-top: -1em;
 	padding: 1em;
 	background: #f6f7f7;
+	color: #646970;
 	border-left: 1px solid #c3c4c7;
 	width: 267px;
 	min-width: 267px;
@@ -1137,12 +1134,16 @@ ul.CodeMirror-hints {
 	width: 38%;
 	overflow: hidden;
 	display: inline-block;
+	vertical-align: top;
 }
 .widget-modal-attachment-info .thumbnail img,
 #media-widget-modal .image img {
 	max-width: 100%;
 	max-height: 500px;
 	margin: auto;
+}
+.widget-modal-attachment-info .mejs-container {
+	margin-bottom: 0.5em;
 }
 .widget-modal-attachment-info .details {
 	width: 50%;
@@ -1181,7 +1182,7 @@ ul.CodeMirror-hints {
 .widget-modal-display-settings textarea,
 .widget-modal-display-settings input,
 .widget-modal-display-settings select {
-	width: 65%;
+	width: 70%;
 }
 .insert-from-url-panel {
 	padding: 1em 1em 0;
@@ -1229,7 +1230,7 @@ ul.CodeMirror-hints {
 	position: sticky;
 	display: flex;
 	justify-content: space-between;
-	bottom: -1em;
+	bottom: 0;
 	height: 60px;
 	z-index: 999;
 	background: #fff;
@@ -1249,18 +1250,41 @@ ul.CodeMirror-hints {
 .widget-modal-footer-selection .button-link.clear-selection {
 	color: #d63638;
 }
-.widget-modal-footer-selection-view ul {
+.widget-modal-footer-selection-view {
+	max-width: 400px;
+	overflow: hidden;
+}
+#media-widget-modal .widget-modal-footer-selection-view ul {
 	display: flex;
+	gap: 1em;
+	margin: 10px;
+	padding: 0;
+}
+#media-widget-modal .widget-modal-footer-selection-view li {
+	margin: 0;
+	padding: 0;
+	box-shadow:
+		0 0 0 1px #fff,
+		0 0 0 3px #2271b1;
+	line-height: 1;
+	height: 40px;
+	width: 40px;
 }
 .widget-modal-footer-selection .icon {
 	box-shadow: none;
 }
+.widget-modal-footer-selection .media-thumbnail .centered {
+	text-align: center;
+}
 .widget-modal-footer-selection .media-thumbnail img {
-	width: 45px;
-	height: 45px;
-	margin-right: 0.5em;
-	margin-top: -5px;
+	height: 36px;
+	width: 36px;
 	object-fit: cover;
+	margin: 2px;
+}
+.widget-modal-footer-selection .media-thumbnail .icon img {
+	height: 36px;
+	width: auto;
 }
 .widget-modal-footer-selection .media-thumbnail .filename {
 	display: none;
@@ -1363,52 +1387,129 @@ ul.CodeMirror-hints {
 .describe {
 	margin-left: -0.5px;
 }
+#widget-modal .widget-modal-pages button {
+	margin: 0;
+	font-size: 13px;
+	vertical-align: inherit;
+}
 
 /* =Media Queries
 -------------------------------------------------------------- */
-@media only screen and (max-width: 900px) {
+@media only screen and (max-width: 1200px) {
 	.widget-modal-left-sidebar {
+		width: 140px;
+		min-width: 140px;
+	}
+
+	.widget-modal-right-sidebar {
+		width: 220px;
+		min-width: 220px;
+	}
+
+	.widget-modal-attachment-info .mejs-container,
+	.widget-modal-attachment-info .thumbnail {
 		display: none;
 	}
-	.widget-modal-main {
+
+	.widget-modal-attachment-info .details {
+		width: 100%;
+		display: block;
+	}
+
+	.widget-modal-footer-selection-view {
+		max-width: 200px;
+	}
+}
+
+@media only screen and (max-width: 900px) {
+	.widget-modal-content {
+		flex-direction: column;
+	}
+
+	#widget-modal .uploader-inline {
+		width: calc(100% - 1em);
+	}
+
+	.media-library-grid {
 		width: 100%;
 	}
-	#widget-modal input,
-	#widget-modal textarea,
-	#widget-modal select,
-	#widget-modal button {
-		min-height: 30px;
-		max-height: 30px;
-		line-height: 1;
+
+	.widget-modal-right-sidebar {
+		width: calc(100% - 1px);
+		min-width: auto;
+		margin: 0;
+		padding: 0;
 	}
+
+	.widget-modal-right-sidebar-info,
+	.widget-modal-gallery-settings {
+		padding: 1em;
+	}
+
+	.media-uploader-status {
+		padding: 0 1em 1em;
+	}
+
+	.widget-modal-descriptions .setting,
+	.widget-modal-display-settings .setting,
+	#image-modal-content .column-settings .setting {
+		justify-content: space-between;
+		flex-direction: column;
+	}
+
+	.widget-modal-descriptions textarea,
+	.widget-modal-descriptions input,
+	.widget-modal-display-settings textarea,
+	.widget-modal-display-settings input,
+	.widget-modal-display-settings select {
+		width: 98%;
+		font-size: 13px;
+	}
+
+	#alt-text-description {
+		margin-left: 0;
+	}
+
 	#widget-modal button.widget-modal-close {
 		max-height: 46px;
 	}
 }
 
 @media screen and (max-width: 782px) {
+	.widget-modal-left-sidebar {
+		width: 100px;
+		min-width: 100px;
+	}
+
+	.widget-modal-header-buttons {
+		flex-direction: column;
+	}
+
+	.widget-modal-pages {
+		margin: 0;
+		padding: 1em;
+	}
+
 	.widgets-holder-wrap .widget-inside input[type="checkbox"],
 	.widgets-holder-wrap .widget-inside input[type="radio"],
 	.editwidget .widget-inside input[type="checkbox"], /* Selectors for the "accessibility mode" page. */
 	.editwidget .widget-inside input[type="radio"] {
 		margin: 0.25rem 0.25rem 0.25rem 0;
 	}
-}
 
-@media screen and (max-width: 690px) {
-	.widget-modal-content {
-		display: block;
+	#widget-modal input,
+	#widget-modal select,
+	#widget-modal button {
+		min-height: 40px;
 	}
-	.media-library-grid,
-	.widget-modal-right-sidebar {
-		width: 100%;
+
+	#widget-modal button.check,
+	#widget-modal button.clear-selection	{
+		min-height: auto;
 	}
-	.widget-modal-right-sidebar {
-		width: 99%;
-		margin-left: -1.2em;
-		padding-right: 1em;
-		height: 100%;
-		overflow: hidden;
+
+	.widget-modal-footer-selection-view {
+		display: none;
 	}
 }
 
@@ -1444,6 +1545,14 @@ ul.CodeMirror-hints {
 	.widget-access-link {
 		float: none;
 		margin: 15px 0 0;
+	}
+
+	.media-library-select-div {
+		flex-direction: column;
+	}
+
+	.widget-modal-search-form {
+		padding-top: 1em;
 	}
 }
 

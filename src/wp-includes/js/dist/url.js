@@ -392,13 +392,13 @@ function getPathAndQueryString(url) {
 * @example
 * ```js
 * const fragment1 = getFragment( 'http://localhost:8080/this/is/a/test?query=true#fragment' ); // '#fragment'
-* const fragment2 = getFragment( 'https://wordpress.org#another-fragment?query=true' ); // '#another-fragment'
+* const fragment2 = getFragment( 'https://wordpress.org#another-fragment?query=true' ); // '#another-fragment?query=true'
 * ```
 *
 * @return The fragment part of the URL.
 */
 function getFragment(url) {
-	const matches = /^\S+?(#[^\s\?]*)/.exec(url);
+	const matches = /^\S+?(#[^\s]*)/.exec(url);
 	if (matches) return matches[1];
 }
 
@@ -421,7 +421,7 @@ function getFragment(url) {
 */
 function isValidFragment(fragment) {
 	if (!fragment) return false;
-	return /^#[^\s#?\/]*$/.test(fragment);
+	return /^#[^\s#]*$/.test(fragment);
 }
 
 
@@ -470,7 +470,7 @@ function setPath(object, path, value) {
 			"prototype"
 		].includes(key) ? key.toUpperCase() : key;
 		const isNextKeyArrayIndex = !isNaN(Number(path[i + 1]));
-		object[key] = i === lastIndex ? value : object[key] || (isNextKeyArrayIndex ? [] : {});
+		object[key] = i === lastIndex ? value : typeof object[key] === "object" && object[key] || (isNextKeyArrayIndex ? [] : {});
 		if (Array.isArray(object[key]) && !isNextKeyArrayIndex) object[key] = { ...object[key] };
 		object = object[key];
 	}
@@ -529,7 +529,7 @@ function addQueryArgs(url = "", args) {
 	if (!args || !Object.keys(args).length) return url;
 	const fragment = getFragment(url) || "";
 	let baseUrl = url.replace(fragment, "");
-	const queryStringIndex = url.indexOf("?");
+	const queryStringIndex = baseUrl.indexOf("?");
 	if (queryStringIndex !== -1) {
 		args = Object.assign(getQueryArgs(url), args);
 		baseUrl = baseUrl.substr(0, queryStringIndex);
@@ -617,7 +617,7 @@ function removeQueryArgs(url, ...args) {
 ;// ./node_modules/@wordpress/url/build-module/prepend-http.mjs
 
 // packages/url/src/prepend-http.ts
-const USABLE_HREF_REGEXP = /^(?:[a-z]+:|#|\?|\.|\/)/i;
+const USABLE_HREF_REGEXP = /^(?:[a-z]+:|[a-z][a-z0-9+-]*:\/\/|#|\?|\.|\/)/i;
 /**
 * Prepends "http://" to a url, if it looks like something that is meant to be a TLD.
 *

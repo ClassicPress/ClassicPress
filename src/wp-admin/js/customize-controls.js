@@ -38,7 +38,7 @@ document.addEventListener( 'DOMContentLoaded', function() {
 		cropContext = false,
 		newFrontPageIds = [],
 		newPostsPageIds = [],
-		installedThemesHTML = document.querySelector( '.themes')?.innerHTML,
+		installedThemeCards = document.querySelectorAll( '#sub-accordion-section-themes .themes > li' ),
 		reducedMotionMediaQuery = window.matchMedia( '(prefers-reduced-motion: reduce)' ),
 		isReducedMotion = reducedMotionMediaQuery.matches,
 		inputs = form.querySelectorAll( 'input, select, textarea' ),
@@ -57,6 +57,17 @@ document.addEventListener( 'DOMContentLoaded', function() {
 		autosaveTimer = null,
 		autosaveInProgress = false,
 		autosavePending = false;
+
+	// Assign screenshot URLs only when the installed themes are opened.
+	function loadInstalledThemeScreenshots() {
+		installedThemeCards.forEach( function( theme ) {
+			const screenshot = theme.querySelector( '.theme-screenshot img[data-src]' );
+			if ( screenshot ) {
+				screenshot.src = screenshot.dataset.src;
+				screenshot.removeAttribute( 'data-src' );
+			}
+		} );
+	}
 
 	// Go direct to appropriate Customizer panel if its hash is specified in the URL
 	if ( hash === 'menu-to-edit' ) {
@@ -88,6 +99,7 @@ document.addEventListener( 'DOMContentLoaded', function() {
 		}
 
 		if ( hash === 'sub-accordion-section-themes' ) {
+			loadInstalledThemeScreenshots();
 			document.getElementById( 'customize-save-button-wrapper' ).style.display = 'none';
 			document.getElementById( 'customize-footer-actions' ).style.display = 'none';
 
@@ -154,6 +166,7 @@ document.addEventListener( 'DOMContentLoaded', function() {
 			}
 
 			if ( newHash === 'sub-accordion-section-themes' ) {
+				loadInstalledThemeScreenshots();
 				document.getElementById( 'customize-save-button-wrapper' ).style.display = 'none';
 				document.getElementById( 'customize-footer-actions' ).style.display = 'none';
 
@@ -539,7 +552,7 @@ document.addEventListener( 'DOMContentLoaded', function() {
 		} else if ( settingId === 'background_attachment' ) {
 			_updatedControlsWatcher.background_attachment = input.checked ? 'scroll' : 'fixed';
 		} else {
-			_updatedControlsWatcher[ settingId ] = input.checked ? input.value : '';
+			_updatedControlsWatcher[ settingId ] = input.checked;
 		}
 
 		markChangesetDirty();
@@ -1463,9 +1476,12 @@ document.addEventListener( 'DOMContentLoaded', function() {
 				img.src = _wpCustomizeControlsL10n.includes_url + 'images/media/audio.png';
 			} else if ( attachment.type === 'video' ) {
 				img.src = _wpCustomizeControlsL10n.includes_url + 'images/media/video.png';
+			} else if ( attachment.type === 'text' ) {
+				img.src = _wpCustomizeControlsL10n.includes_url + 'images/media/text.png';
 			}
 
 			centered.className = 'centered';
+			filename.className = 'filename';
 			img.alt = '';
 			img.setAttribute( 'draggable', 'false' );
 			centered.append( img );
@@ -1561,7 +1577,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 				// Append cloned template and show relevant elements
 				header.append( dialogButtons );
 				header.after( dialogContent );
-				checkWindowWidth();
 
 				addButton = dialog.querySelector( '#media-button-insert' );
 				addButton.textContent = 'Select';
@@ -2120,22 +2135,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 			_updatedControlsWatcher[ parent.closest( 'li' ).dataset.settingId ] = '';
 		}
 		markChangesetDirty();
-	}
-
-	/* Enable choosing of panel on narrow screen */
-	function checkWindowWidth() {
-		var embed, details;
-		if ( dialog.querySelector( '#widget-modal-media-content' ) && window.innerWidth < 901 ) {
-			details = dialog.querySelector( 'details' );
-			details.removeAttribute( 'hidden' );
-			details.addEventListener( 'toggle', function( e ) {
-				if ( e.target.open ) {
-					embed = dialog.querySelector( '#menu-item-embed' );
-					embed.removeAttribute( 'hidden' );
-					details.append( embed );
-				}
-			} );
-		}
 	}
 
 	/**
@@ -3257,7 +3256,11 @@ document.addEventListener( 'DOMContentLoaded', function() {
 			}
 
 			if ( document.querySelector( '.wp-org' ) ) {
-				document.querySelector( '.themes').innerHTML = installedThemesHTML;
+				// Reuse the cards and their loaded images when returning from the directory.
+				installedThemeCards.forEach( function( theme ) {
+					theme.style.display = '';
+				} );
+				document.querySelector( '.themes' ).replaceChildren( ...installedThemeCards );
 				document.querySelector( '.theme-browser' ).classList.remove( 'wp-org' );
 				document.querySelector( '.themes-section-wporg_themes' ).setAttribute( 'aria-expanded', 'false' );
 				document.querySelector( '.feature-filter-toggle' ).style.display = 'none';
@@ -3268,7 +3271,7 @@ document.addEventListener( 'DOMContentLoaded', function() {
 			if ( orgThemes ) {
 				intersectionObserver.unobserve( orgThemes[orgThemes.length - 1] ); // deactivate Intersection Observer
 			}
-			showAndHide( document.querySelectorAll( '.themes li:not( .add-new-theme )' ) );
+			loadInstalledThemeScreenshots();
 
 		// Browse themes at wp.org
 		} else if ( e.target.classList && e.target.classList.contains( 'themes-section-wporg_themes' ) ) {

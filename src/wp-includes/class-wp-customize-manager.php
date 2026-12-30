@@ -636,7 +636,13 @@ final class WP_Customize_Manager {
 		if ( empty( $this->_changeset_uuid ) ) {
 			$changeset_uuid = null;
 
-			if ( ! $this->branching() && $this->is_theme_active() ) {
+			/**
+			 * Only users who can customize may have the latest unpublished changeset auto-loaded. Otherwise, an
+			 * unauthenticated preview request lacking a UUID could adopt another user's unpublished changeset and
+			 * disclose its state, since the UUID serves as the secret key for previewing. Unauthorized requests
+			 * get a fresh UUID instead, which matches no changeset and is rejected in {@see self::setup_theme()}.
+			 */
+			if ( ! $this->branching() && $this->is_theme_active() && current_user_can( 'customize' ) ) {
 				$unpublished_changeset_posts = $this->get_changeset_posts(
 					array(
 						'post_status'               => array_diff( get_post_stati(), array( 'auto-draft', 'publish', 'trash', 'inherit', 'private' ) ),
@@ -2057,7 +2063,18 @@ final class WP_Customize_Manager {
 			if ( $this->messenger_channel ) {
 				$query_params['customize_messenger_channel'] = $this->messenger_channel;
 			}
-			$url = add_query_arg( $query_params, $url );
+			// Preserve query encoding when the required state is already present.
+			$existing_query_params = array();
+			if ( isset( $parsed_original_url['query'] ) ) {
+				parse_str( $parsed_original_url['query'], $existing_query_params );
+			}
+
+			foreach ( $query_params as $key => $value ) {
+				if ( ! isset( $existing_query_params[ $key ] ) || $existing_query_params[ $key ] !== $value ) {
+					$url = add_query_arg( $query_params, $url );
+					break;
+				}
+			}
 		}
 
 		return $url;
@@ -5062,6 +5079,7 @@ final class WP_Customize_Manager {
 			array(
 				'theme_supports' => array( 'custom-logo' ),
 				'transport'      => 'postMessage',
+				'sanitize_callback' => 'absint',
 			)
 		);
 

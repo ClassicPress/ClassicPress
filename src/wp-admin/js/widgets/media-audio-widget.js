@@ -514,7 +514,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 				dialog.querySelector( '#menu-item-embed' ).removeAttribute( 'hidden' );
 				dialog.querySelector( '#menu-item-add' ).textContent = AUDIO_WIDGET.add_audio;
 				dialog.querySelector( '.widget-modal-attachment-info .thumbnail-image' ).remove();
-				checkWindowWidth();
 
 				// Set widget ID and values of variables
 				dialog.querySelector( '#widget-modal-media-content' ).dataset.widgetId = widget.id;
@@ -996,8 +995,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 		dialog.querySelector( '#audio-modal-content' ).dataset.widgetId = widget.id;
 		dialog.querySelector( '.widget-modal-main' ).append( clone.querySelector( 'footer' ) );
 
-		checkWindowWidth();
-
 		// Widget-specific details
 		dialog.querySelector( '#audio-details-loop' ).checked = widget.querySelector( '[data-property="loop"]' ).value === '1' ? true : false;
 
@@ -1028,27 +1025,6 @@ document.addEventListener( 'DOMContentLoaded', function() {
 			var fileType = source.dataset.mime.split( '/' ).pop();
 			widget.querySelector( '[data-property="' + fileType + '"]' ).value = source.value;
 		} );
-	}
-
-
-	/* Enable choosing of panel on narrow screen */
-	function checkWindowWidth() {
-		var itemAdd, embed, details;
-		if ( dialog.querySelector( '#widget-modal-media-content' ) && window.innerWidth < 901 ) {
-			details = dialog.querySelector( 'details' );
-			details.removeAttribute( 'hidden' );
-			details.addEventListener( 'toggle', function( e ) {
-				if ( e.target.open ) {
-					itemAdd = dialog.querySelector( '#menu-item-add' );
-					itemAdd.removeAttribute( 'hidden' );
-					itemAdd.setAttribute( 'aria-selected', true );
-					embed = dialog.querySelector( '#menu-item-embed' );
-					embed.removeAttribute( 'hidden' );
-					details.append( itemAdd );
-					details.append( embed );
-				}
-			} );
-		}
 	}
 
 	/**

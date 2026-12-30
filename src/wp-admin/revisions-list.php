@@ -30,16 +30,20 @@ if ( ! class_exists( 'WP_List_Table' ) ) {
 require_once ABSPATH . 'wp-admin/includes/class-cp-post-revisions-list-table.php';
 $list_table = new CP_Post_Revisions_List_Table();
 
-// Verify nonce
-if ( empty( $_GET['_wpnonce'] ) ) {
-	wp_die( __( 'You cannot do this.' ) );
-}
-
 if ( ! empty( $_GET['action'] ) ) {
 	if ( $_GET['action'] === 'delete' && ! empty( $_GET['revision_id'] ) ) { // delete individual revision
 		$revision_id = $_GET['revision_id'];
 		if ( absint( $revision_id ) === 0 ) {
 			wp_die( __( 'No revision ID.' ) );
+		}
+
+		// Verify nonce
+		if ( ! wp_verify_nonce( $_GET['_wpnonce'], 'delete_revision_' . $revision_id ) ) {
+			wp_die( __( 'You cannot do this.' ) );
+		}
+
+		if ( ! current_user_can( 'delete_post', $post_id ) ) {
+			wp_die( __( 'Sorry, you are not allowed to delete this revision.' ) );
 		}
 
 		// Delete specific revision
@@ -51,12 +55,17 @@ if ( ! empty( $_GET['action'] ) ) {
 			wp_die( __( 'Incorrect revision ID.' ) );
 		}
 
+		if ( ! wp_verify_nonce( $_REQUEST['_wpnonce'], 'bulk-' . $list_table->_args['plural'] ) ) {
+			wp_die( __( 'You cannot do this.' ) );
+		}
+
+		if ( ! current_user_can( 'delete_post', $post_id ) ) {
+			wp_die( __( 'Sorry, you are not allowed to delete this revision.' ) );
+		}
+
 		// Process bulk deletions
-		check_admin_referer( 'bulk-revisions-list' ); // check nonce
 		$list_table->process_bulk_action();
 	}
-} else { // load page after following link from revision.php
-	check_admin_referer( 'revisions-list' ); // check nonce
 }
 
 // Prepare items for display after processing

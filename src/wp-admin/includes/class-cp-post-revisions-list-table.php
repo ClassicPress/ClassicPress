@@ -134,18 +134,28 @@ class CP_Post_Revisions_List_Table extends WP_List_Table {
 		if ( $action ) {
 			switch ( $action ) {
 				case 'bulk-delete':
+					check_admin_referer( 'bulk-revisions-list' );
 					if ( empty( $_GET['revision_ids'] ) ) {
 						return;
-						break;
 					}
 					$revision_ids = array_map( 'absint', $_GET['revision_ids'] );
+
+					$post_id = absint( $_GET['post_parent'] ?? 0 );
+					if ( ! current_user_can( 'delete_post', $post_id ) ) {
+						return;
+					}
+
+					$post_revisions = array_keys( wp_get_post_revisions( $post_id ) );
+					array_shift( $post_revisions ); // protect latest revision
+
+					$revision_ids = array_intersect( $revision_ids, $post_revisions );
+
 					foreach ( $revision_ids as $revision_id ) {
 						wp_delete_post_revision( $revision_id );
 					}
 					break;
 				default:
 					return;
-					break;
 			}
 		}
 	}
@@ -162,7 +172,7 @@ class CP_Post_Revisions_List_Table extends WP_List_Table {
 	public function extra_tablenav( $which ) {
 		if ( $which === 'bottom' ) {
 			?>
-			
+
 			<dialog id="modal-revision" class="modal-revision" aria-labelledby="modal-revision-title">
 
 				<header class="modal-revision-header">
@@ -181,7 +191,7 @@ class CP_Post_Revisions_List_Table extends WP_List_Table {
 				</footer>
 
 			</dialog>
-			
+
 			<?php
 		}
 	}
