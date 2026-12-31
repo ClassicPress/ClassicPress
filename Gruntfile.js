@@ -870,7 +870,10 @@ module.exports = function(grunt) {
 					'!wp-includes/js/masonry.min.js',
 					'!wp-includes/js/underscore.*',
 					'!wp-includes/js/zxcvbn.min.js',
-					'!wp-includes/js/wp-embed.js' // We have extra options for this, see terser:embed
+					'!wp-includes/js/wp-embed.js', // We have extra options for this, see terser:embed
+					'!wp-includes/js/media-audiovideo.*',
+					'!wp-includes/js/media-models.*',
+					'!wp-includes/js/media-views.*'
 				]
 			},
 			embed: {
