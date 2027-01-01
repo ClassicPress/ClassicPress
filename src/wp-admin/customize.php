@@ -157,6 +157,7 @@ foreach ( $sections as $section ) {
 		}
 		$middle_sections[ $section->id ] = array(
 			'id'              => $section->id,
+			'panel'           => $section->panel,
 			'title'           => $section->title,
 			'description'     => $section->description,
 			'priority'        => $section->priority,
@@ -1051,6 +1052,10 @@ wp_print_scripts();
 
 								<?php
 								foreach ( $middle_sections as $middle_section ) {
+									if ( $middle_section['panel'] !== $item['id'] ) {
+										continue;
+									}
+
 									$parent_title = '';
 									if ( isset( $breadcrumb_parents[ $middle_section['id'] ] ) ) {
 										$parent_title = $breadcrumb_parents[ $middle_section['id'] ];
