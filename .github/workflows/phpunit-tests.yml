@@ -33,7 +33,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ ubuntu-26.04 ]
-        php: [ '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5' ]
+        php: [ '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
         db-type: [ 'mysql' ]
         db-version: [ '5.7', '8.4' ]
         multisite: [ false, true ]
@@ -42,14 +42,6 @@ jobs:
         experimental: [ false ]
         include:
           - os: ubuntu-26.04
-            php: '8.3'
-            db-version: '5.7'
-            db-type: mysql
-            multisite: false
-            memcached: true
-            coverage: none
-            experimental: false
-          - os: ubuntu-26.04
             php: '8.4'
             db-version: '5.7'
             db-type: mysql
@@ -58,8 +50,8 @@ jobs:
             coverage: none
             experimental: false
           - os: ubuntu-26.04
-            php: '8.3'
-            db-version: '8.4'
+            php: '8.5'
+            db-version: '5.7'
             db-type: mysql
             multisite: false
             memcached: true
@@ -74,7 +66,23 @@ jobs:
             coverage: none
             experimental: false
           - os: ubuntu-26.04
-            php: '8.3'
+            php: '8.5'
+            db-version: '8.4'
+            db-type: mysql
+            multisite: false
+            memcached: true
+            coverage: none
+            experimental: false
+          - os: ubuntu-26.04
+            php: '8.4'
+            db-version: '5.7'
+            db-type: mysql
+            multisite: true
+            memcached: true
+            coverage: none
+            experimental: false
+          - os: ubuntu-26.04
+            php: '8.5'
             db-version: '5.7'
             db-type: mysql
             multisite: true
@@ -83,14 +91,6 @@ jobs:
             experimental: false
           - os: ubuntu-26.04
             php: '8.4'
-            db-version: '5.7'
-            db-type: mysql
-            multisite: true
-            memcached: true
-            coverage: none
-            experimental: false
-          - os: ubuntu-26.04
-            php: '8.3'
             db-version: '8.4'
             db-type: mysql
             multisite: true
@@ -98,7 +98,7 @@ jobs:
             coverage: none
             experimental: false
           - os: ubuntu-26.04
-            php: '8.4'
+            php: '8.5'
             db-version: '8.4'
             db-type: mysql
             multisite: true
@@ -106,7 +106,7 @@ jobs:
             coverage: none
             experimental: false
           - os: ubuntu-26.04
-            php: '8.4'
+            php: '8.5'
             db-version: '8.4'
             db-type: mysql
             multisite: false
@@ -114,7 +114,7 @@ jobs:
             coverage: xdebug
             experimental: false
           - os: ubuntu-26.04
-            php: '8.4'
+            php: '8.5'
             db-version: '8.4'
             db-type: mysql
             multisite: true
