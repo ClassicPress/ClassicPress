@@ -998,8 +998,6 @@ function _wp_call_all_hook( $args ) {
  * @param int                   $priority  Unused. The order in which the functions
  *                                         associated with a particular action are executed.
  * @return string|null Unique function ID for usage as array key, or null if it couldn't be determined.
- *
- * @phpstan-return non-decimal-int-string|null
  */
 function _wp_filter_build_unique_id( $hook_name, $callback, $priority ): ?string {
 	if ( is_string( $callback ) ) {
@@ -1007,16 +1005,12 @@ function _wp_filter_build_unique_id( $hook_name, $callback, $priority ): ?string
 	}
 
 	if ( is_object( $callback ) ) {
-<<<<<<< HEAD
-		return (string) spl_object_id( (object) $callback );
-=======
 		/*
 		 * The prefix keeps the ID from being the decimal representation of an integer. PHP casts such a
 		 * string to int when it is used as an array key, which would change the type of the keys in
 		 * WP_Hook::$callbacks and break consumers that pass them to string functions.
 		 */
 		return 'spl_object_id:' . spl_object_id( $callback );
->>>>>>> e63f56485a (Plugins: Prevent object IDs from becoming integer array keys.)
 	}
 
 		$callback = (array) $callback;

@@ -14,17 +14,6 @@
  *
  * @see Iterator
  * @see ArrayAccess
-<<<<<<< HEAD
-=======
- *
- * @phpstan-type Hook_Callback array{
- *   function: callable,
- *   accepted_args: int,
- * }
- *
- * @phpstan-implements Iterator<int, array<non-decimal-int-string, Hook_Callback>>
- * @phpstan-implements ArrayAccess<int, array<non-decimal-int-string, Hook_Callback>>
->>>>>>> e63f56485a (Plugins: Prevent object IDs from becoming integer array keys.)
  */
 #[AllowDynamicProperties]
 final class WP_Hook implements Iterator, ArrayAccess {
@@ -34,10 +23,6 @@ final class WP_Hook implements Iterator, ArrayAccess {
 	 *
 	 * @since 4.7.0
 	 * @var array
-<<<<<<< HEAD
-=======
-	 * @phpstan-var array<int, array<non-decimal-int-string, Hook_Callback>>
->>>>>>> e63f56485a (Plugins: Prevent object IDs from becoming integer array keys.)
 	 */
 	public $callbacks = array();
 
@@ -480,14 +465,8 @@ final class WP_Hook implements Iterator, ArrayAccess {
 	 *
 	 * @link https://www.php.net/manual/en/arrayaccess.offsetget.php
 	 *
-<<<<<<< HEAD
-	 * @param mixed $offset The offset to retrieve.
-	 * @return mixed If set, the value at the specified offset, null otherwise.
-=======
 	 * @param int $offset The offset to retrieve.
 	 * @return array|null If set, the value at the specified offset, null otherwise.
-	 * @phpstan-return array<non-decimal-int-string, Hook_Callback>|null
->>>>>>> e63f56485a (Plugins: Prevent object IDs from becoming integer array keys.)
 	 */
 	#[ReturnTypeWillChange]
 	public function offsetGet( $offset ) {
@@ -501,14 +480,8 @@ final class WP_Hook implements Iterator, ArrayAccess {
 	 *
 	 * @link https://www.php.net/manual/en/arrayaccess.offsetset.php
 	 *
-<<<<<<< HEAD
-	 * @param mixed $offset The offset to assign the value to.
-	 * @param mixed $value The value to set.
-=======
 	 * @param int|null $offset The offset to assign the value to.
 	 * @param array    $value The value to set.
-	 * @phpstan-param array<non-decimal-int-string, Hook_Callback> $value
->>>>>>> e63f56485a (Plugins: Prevent object IDs from becoming integer array keys.)
 	 */
 	#[ReturnTypeWillChange]
 	public function offsetSet( $offset, $value ) {
@@ -540,12 +513,7 @@ final class WP_Hook implements Iterator, ArrayAccess {
 	 *
 	 * @link https://www.php.net/manual/en/iterator.current.php
 	 *
-<<<<<<< HEAD
-	 * @return array Of callbacks at current priority.
-=======
 	 * @return array|false Array of callbacks at current priority, false if there are no more elements.
-	 * @phpstan-return array<non-decimal-int-string, Hook_Callback>|false
->>>>>>> e63f56485a (Plugins: Prevent object IDs from becoming integer array keys.)
 	 */
 	#[ReturnTypeWillChange]
 	public function current() {
@@ -559,12 +527,7 @@ final class WP_Hook implements Iterator, ArrayAccess {
 	 *
 	 * @link https://www.php.net/manual/en/iterator.next.php
 	 *
-<<<<<<< HEAD
-	 * @return array Of callbacks at next priority.
-=======
 	 * @return array|false Array of callbacks at next priority, false if there are no more elements.
-	 * @phpstan-return array<non-decimal-int-string, Hook_Callback>|false
->>>>>>> e63f56485a (Plugins: Prevent object IDs from becoming integer array keys.)
 	 */
 	#[ReturnTypeWillChange]
 	public function next() {
