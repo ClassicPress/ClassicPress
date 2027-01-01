@@ -996,11 +996,7 @@ function _wp_call_all_hook( $args ) {
  *                                         or may not exist.
  * @param int                   $priority  Unused. The order in which the functions
  *                                         associated with a particular action are executed.
-<<<<<<< HEAD
- * @return string Unique function ID for usage as array key.
-=======
  * @return string|null Unique function ID for usage as array key, or null if it couldn't be determined.
->>>>>>> 956081111b (Plugins: Improve hook performance by using `spl_object_id()` instead of `spl_object_hash()` to construct unique IDs.)
  */
 function _wp_filter_build_unique_id( $hook_name, $callback, $priority ): ?string {
 	if ( is_string( $callback ) ) {
