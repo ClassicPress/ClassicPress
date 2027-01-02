@@ -577,9 +577,6 @@ class Tests_Image_Editor_GD extends WP_Image_UnitTestCase {
 	}
 
 	/**
-<<<<<<< HEAD
-	 * Test the image created with WP_Image_Editor_GD preserves alpha when resizing
-=======
 	 * Tests that flip() moves every pixel to its mirrored position.
 	 *
 	 * A small non-square image with a distinct color per pixel is used so that
@@ -1060,7 +1057,6 @@ class Tests_Image_Editor_GD extends WP_Image_UnitTestCase {
 
 	/**
 	 * Tests that an image created with WP_Image_Editor_GD preserves alpha when resizing.
->>>>>>> 39b25ce19a (Media: Use `imageflip()` to flip images with GD.)
 	 *
 	 * @ticket 23039
 	 */
@@ -1077,33 +1073,6 @@ class Tests_Image_Editor_GD extends WP_Image_UnitTestCase {
 
 		$editor->load();
 		$editor->resize( 5, 5 );
-		$save_to_file = tempnam( get_temp_dir(), '' ) . '.png';
-
-		$editor->save( $save_to_file );
-
-		$this->assertImageAlphaAtPointGD( $save_to_file, array( 0, 0 ), 127 );
-
-		unlink( $save_to_file );
-	}
-
-	/**
-	 * Test the image created with WP_Image_Editor_GD preserves alpha with no resizing etc
-	 *
-	 * @ticket 23039
-	 */
-	public function test_image_preserves_alpha() {
-		if ( ! ( imagetypes() & IMG_PNG ) ) {
-			$this->fail( 'This test requires PHP to be compiled with PNG support.' );
-		}
-
-		$file = DIR_TESTDATA . '/images/transparent.png';
-
-		$editor = wp_get_image_editor( $file );
-
-		$this->assertNotInstanceOf( 'WP_Error', $editor );
-
-		$editor->load();
-
 		$save_to_file = tempnam( get_temp_dir(), '' ) . '.png';
 
 		$editor->save( $save_to_file );
