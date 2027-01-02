@@ -10,7 +10,6 @@
   "license": "GPL-2.0+",
   "devDependencies": {
     "@lodder/grunt-postcss": "3.1.1",
-    "@rollup/plugin-commonjs": "29.1.2",
     "autoprefixer": "10.7.1",
     "grunt": "1.6.3",
     "grunt-banner": "0.6.0",
@@ -33,11 +32,9 @@
     "install-changed": "^1.1.0",
     "postcss": "8.5.35",
     "qunit": "^3.0.0",
-    "rollup": "4.70.2",
     "sass": "2.3.0",
     "sinon": "^22.0.0",
     "sinon-test": "^4.0.0",
-    "source-map-loader": "^5.0.0",
     "terser": "5.51.4",
     "terser-webpack-plugin": "^5.3.7",
     "webpack": "5.112.2"

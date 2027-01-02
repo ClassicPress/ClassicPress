@@ -5,7 +5,15 @@
 const { normalizeJoin, baseConfig, baseDir, camelCaseDash } = require( './shared' );
 const { dependencies } = require( '../../package' );
 
-module.exports = function( env = { environment: 'production', buildTarget: false, minify: false } ) {
+module.exports = function( env ) {
+	if ( ! env.buildTarget || typeof env.buildTarget !== 'string' ) {
+		throw new Error(
+			'packages config: `buildTarget` is required.'
+		);
+	}
+
+	env = { environment: 'production', minify: false, ...env };
+
 	const suffix = env.minify === true ? '.min' : '';
 	let buildTarget = env.buildTarget + '/wp-includes';
 
@@ -16,20 +24,18 @@ module.exports = function( env = { environment: 'production', buildTarget: false
  		)
 		.map( ( packageName ) => packageName.replace( WORDPRESS_NAMESPACE, '' ) );
 
-	const config = {
+	return {
 		...baseConfig( env ),
-		entry: packages.reduce( ( memo, packageName ) => {
-			memo[ packageName] = {
-				import: memo[ packageName ] = normalizeJoin( baseDir, `node_modules/@wordpress/${ packageName }` ),
+		entry: Object.fromEntries( packages.map( ( packageName ) => [
+			packageName,
+			{
+				import: normalizeJoin( baseDir, `node_modules/@wordpress/${ packageName }` ),
 				library: {
 					name: ['wp', camelCaseDash( packageName ) ],
-					type: 'window',
-					export: undefined
+					type: 'window'
 				}
-			};
-
-			return memo;
-		}, {} ),
+			}
+		] ) ),
 		output: {
 			devtoolNamespace: 'wp',
 			filename: `[name]${ suffix }.js`,
@@ -40,6 +46,4 @@ module.exports = function( env = { environment: 'production', buildTarget: false
 			}
 		}
 	};
-
-	return config;
 };

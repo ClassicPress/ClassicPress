@@ -417,7 +417,7 @@ const { addAction, addFilter, removeAction, removeFilter, hasAction, hasFilter, 
 
 /***/ },
 
-/***/ 911
+/***/ 358
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
@@ -1361,7 +1361,7 @@ function addContainer(ariaLive = "polite") {
 
 //# sourceMappingURL=add-container.mjs.map
 // EXTERNAL MODULE: ./node_modules/@wordpress/i18n/build-module/index.mjs + 7 modules
-var i18n_build_module = __webpack_require__(911);
+var i18n_build_module = __webpack_require__(358);
 ;// ./node_modules/@wordpress/a11y/build-module/script/add-intro-text.mjs
 
 // packages/a11y/src/script/add-intro-text.ts

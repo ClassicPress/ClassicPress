@@ -383,7 +383,7 @@ const { addAction, addFilter, removeAction, removeFilter, hasAction, hasFilter, 
 
 /***/ },
 
-/***/ 80
+/***/ 607
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
@@ -669,7 +669,7 @@ __webpack_require__.d(__webpack_exports__, {
 });
 
 // EXTERNAL MODULE: ./node_modules/@wordpress/i18n/build-module/sprintf.mjs + 1 modules
-var sprintf = __webpack_require__(80);
+var sprintf = __webpack_require__(607);
 // EXTERNAL MODULE: ./node_modules/@wordpress/hooks/build-module/index.mjs + 10 modules
 var build_module = __webpack_require__(685);
 ;// ./node_modules/@tannin/postfix/index.js
