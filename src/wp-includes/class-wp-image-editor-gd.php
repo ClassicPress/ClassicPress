@@ -442,7 +442,7 @@ class WP_Image_Editor_GD extends WP_Image_Editor {
 		 */
 		if ( ! imageistruecolor( $this->image ) && ! imagepalettetotruecolor( $this->image ) ) {
 			return new WP_Error( 'image_flip_error', __( 'Image flip failed.' ), $this->file );
-				}
+		}
 
 		/*
 		 * imageflip() also keeps the current alpha settings, which rotate() leaves
@@ -463,8 +463,8 @@ class WP_Image_Editor_GD extends WP_Image_Editor {
 		imageinterlace( $this->image, 0 );
 
 		if ( ! $horz && ! $vert ) {
-				return true;
-			}
+			return true;
+		}
 
 		if ( $horz && $vert ) {
 			$mode = IMG_FLIP_BOTH;

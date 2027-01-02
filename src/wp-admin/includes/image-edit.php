@@ -576,7 +576,7 @@ function _flip_image_resource( $img, $horz, $vert ) {
 	// Keep returning a truecolor image, like the previous implementation did. imagewebp() rejects palette images.
 	if ( ! imageistruecolor( $img ) && ! imagepalettetotruecolor( $img ) ) {
 		return $img;
-			}
+	}
 
 	// Match the alpha settings of the previous implementation's copy, including when no axis is flipped.
 	imagealphablending( $img, false );
@@ -594,7 +594,7 @@ function _flip_image_resource( $img, $horz, $vert ) {
 
 	if ( ! $horz && ! $vert ) {
 		return $img;
-		}
+	}
 
 	if ( $horz && $vert ) {
 		$mode = IMG_FLIP_BOTH;
