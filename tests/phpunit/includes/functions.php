@@ -90,14 +90,14 @@ function _test_filter_build_unique_id( $hook_name, $callback, $priority ) {
 
 	if ( is_object( $callback ) ) {
 		// Closures are currently implemented as objects.
-		$callback = array( $callback, '' );
-	} else {
-		$callback = (array) $callback;
+		return 'spl_object_id:' . spl_object_id( $callback );
 	}
+
+		$callback = (array) $callback;
 
 	if ( is_object( $callback[0] ) ) {
 		// Object class calling.
-		return spl_object_hash( $callback[0] ) . $callback[1];
+		return ( (string) spl_object_id( $callback[0] ) ) . $callback[1];
 	} elseif ( is_string( $callback[0] ) ) {
 		// Static calling.
 		return $callback[0] . '::' . $callback[1];
@@ -105,10 +105,18 @@ function _test_filter_build_unique_id( $hook_name, $callback, $priority ) {
 }
 
 /**
- * Deletes all data from the database.
+ * Deletes all data from the database, except:
+ * - The default category.
+ * - The default user.
  */
 function _delete_all_data() {
 	global $wpdb;
+
+	// Retrieve all attachment posts, and delete them along with the attached media.
+	$attachments = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'attachment'" );
+	foreach ( $attachments as $attachment ) {
+		wp_delete_attachment( $attachment, true );
+	}
 
 	foreach ( array(
 		$wpdb->posts,
